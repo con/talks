@@ -30,6 +30,8 @@
 		  .reveal table.gotchas { font-size: 0.55em; }
 		  .reveal table.gotchas td, .reveal table.gotchas th { vertical-align: top; }
 		  .reveal .mermaid { line-height: normal; }
+		  .reveal a[href*="/issues/"], .reveal a[href*="/pull/"] { white-space: nowrap; }
+		  .reveal #upstream td:first-child { white-space: nowrap; }
 		</style>
 
 	</head>
@@ -563,10 +565,10 @@ flowchart LR
 	</pre></div>
 	<ul class="tight" style="font-size:0.6em;">
 	  <li>sources on branch <a href="https://github.com/dandi/dandi-schema/tree/linkml-conversion"><code>linkml-conversion</code></a>
-		(<a href="https://github.com/dandi/dandi-schema/pull/387">PR #387</a>: tooling), tracking <code>master</code>
+		(<a href="https://github.com/dandi/dandi-schema/pull/387">dandi-schema#387</a>: tooling), tracking <code>master</code>
 		+ a &ldquo;poor man's patch queue&rdquo; of branches (e.g. <code>remove-discriminated-unions</code>)</li>
 	  <li>outputs on branch <a href="https://github.com/dandi/dandi-schema/tree/linkml-auto-converted"><code>linkml-auto-converted</code></a>
-		(<a href="https://github.com/dandi/dandi-schema/pull/381">PR #381</a>: preview, <strong>never to be merged</strong>)</li>
+		(<a href="https://github.com/dandi/dandi-schema/pull/381">dandi-schema#381</a>: preview, <strong>never to be merged</strong>)</li>
 	  <li>fix: in Pydantic first, or pydantic2linkml, or the merge file, or <a href="#/upstream">upstream LinkML</a></li>
 	</ul>
 	<p style="font-size:0.55em;">
@@ -584,50 +586,47 @@ flowchart LR
 	<h3>Back to LinkML: what we reported and fixed upstream</h3>
 	<table class="gotchas" style="font-size:0.65em;">
 	  <tr><th></th><th>Merged PRs</th><th>Issues (selected)</th></tr>
-	  <tr><td><a href="https://centerforopenneuroscience.org/whoweare#isaac_to_">Isaac To</a><br/>
-		  <a href="https://github.com/search?q=org%3Alinkml+author%3Acandleindark&amp;type=issues">22 issues</a>,
-		  <a href="https://github.com/search?q=org%3Alinkml+author%3Acandleindark&amp;type=pullrequests">7 PRs</a></td>
+	  <tr><td><a href="https://centerforopenneuroscience.org/whoweare#isaac_to_">Isaac To</a></td>
 		<td><a href="https://github.com/linkml/linkml/pull/3537">linkml#3537</a> <code>gen-json-schema</code> emits <code>readOnly</code><br/>
 		  <a href="https://github.com/linkml/linkml/pull/2363">linkml#2363</a> validation results carry the originating error<br/>
-		  <a href="https://github.com/linkml/linkml/pull/2323">linkml#2323</a>, <a href="https://github.com/linkml/linkml-runtime/pull/340">runtime#340</a> module-level loggers<br/>
-		  <a href="https://github.com/linkml/linkml-runtime/pull/338">runtime#338</a>, <a href="https://github.com/linkml/linkml-runtime/pull/341">runtime#341</a> <code>SchemaBuilder</code> fixes</td>
-		<td><a href="https://github.com/linkml/linkml/issues/3604">#3604</a> JSON Schema draft 2020-12<br/>
-		  <a href="https://github.com/linkml/linkml/issues/3719">#3719</a> <code>value_presence: ABSENT</code> in rules<br/>
-		  <a href="https://github.com/linkml/linkml/issues/3377">#3377</a> slot <code>title</code> not emitted to JSON Schema<br/>
-		  <a href="https://github.com/linkml/linkml/issues/2155">#2155</a> nullability in generated Pydantic<br/>
-		  <a href="https://github.com/linkml/linkml/issues/2215">#2215</a> no validation of <code>uri</code> range<br/>
-		  <a href="https://github.com/linkml/linkml/issues/2104">#2104</a> <code>exact_cardinality</code>,
-		  <a href="https://github.com/linkml/linkml/issues/2206">#2206</a> <code>equals_string_in</code> without effect<br/>
-		  <a href="https://github.com/linkml/linkml/issues/3439">#3439</a>&ndash;<a href="https://github.com/linkml/linkml/issues/3442">#3442</a> JSON vs YAML loader asymmetries</td></tr>
-	  <tr><td><a href="https://centerforopenneuroscience.org/whoweare#john_lee_">John Lee</a><br/>
-		  <a href="https://github.com/search?q=org%3Alinkml+author%3Aleej3&amp;type=issues">2 issues</a>,
-		  <a href="https://github.com/search?q=org%3Alinkml+author%3Aleej3&amp;type=pullrequests">4 PRs</a></td>
+		  <a href="https://github.com/linkml/linkml/pull/2323">linkml#2323</a>, <a href="https://github.com/linkml/linkml-runtime/pull/340">linkml-runtime#340</a> module-level loggers<br/>
+		  <a href="https://github.com/linkml/linkml-runtime/pull/338">linkml-runtime#338</a>, <a href="https://github.com/linkml/linkml-runtime/pull/341">linkml-runtime#341</a> <code>SchemaBuilder</code> fixes</td>
+		<td><a href="https://github.com/linkml/linkml/issues/3604">linkml#3604</a> JSON Schema draft 2020-12<br/>
+		  <a href="https://github.com/linkml/linkml/issues/3719">linkml#3719</a> <code>value_presence: ABSENT</code> in rules<br/>
+		  <a href="https://github.com/linkml/linkml/issues/3377">linkml#3377</a> slot <code>title</code> not emitted to JSON Schema<br/>
+		  <a href="https://github.com/linkml/linkml/issues/2155">linkml#2155</a> nullability in generated Pydantic<br/>
+		  <a href="https://github.com/linkml/linkml/issues/2215">linkml#2215</a> no validation of <code>uri</code> range<br/>
+		  <a href="https://github.com/linkml/linkml/issues/2104">linkml#2104</a> <code>exact_cardinality</code>,
+		  <a href="https://github.com/linkml/linkml/issues/2206">linkml#2206</a> <code>equals_string_in</code> without effect<br/>
+		  <a href="https://github.com/linkml/linkml/issues/3439">linkml#3439</a>&ndash;<a href="https://github.com/linkml/linkml/issues/3442">3442</a> JSON vs YAML loader asymmetries</td></tr>
+	  <tr><td><a href="https://centerforopenneuroscience.org/whoweare#john_lee_">John Lee</a></td>
 		<td><a href="https://github.com/linkml/linkml/pull/3839">linkml#3839</a> uncompactable URI type designators<br/>
 		  <a href="https://github.com/linkml/linkml/pull/3843">linkml#3843</a> <code>gen-json-schema</code>: URI form of <code>uriorcurie</code></td>
-		<td><a href="https://github.com/linkml/linkml/issues/3836">#3836</a> <code>uriorcurie</code> type designator round-trip
+		<td><a href="https://github.com/linkml/linkml/issues/3836">linkml#3836</a> <code>uriorcurie</code> type designator round-trip
 		  <br/><small>(mostly from ORINOCO-Lite work)</small></td></tr>
 	</table>
-	<p style="font-size:0.5em;">as of 2026-12-02; the counts link to live searches</p>
   </section>
 </section>
 
 <section>
   <section>
-	<h3>The loop: identify, make Pydantic LinkML-friendlier first, circle back</h3>
-	<ol class="tight" style="font-size:0.72em;">
+	<h3>Pydantic gets <em>simpler</em> along the way &mdash; the eventual flip becomes boring</h3>
+	<aside class="notes">
+	  The loop: identify, make Pydantic LinkML-friendlier first, circle back.
+	  <ol class="tight" style="font-size:0.72em;">
 	  <li>Regenerate; group the <code>notes:</code> into kinds &rarr; <strong>one sub-issue per kind</strong></li>
-	  <li class="fragment">Can the <strong>Pydantic model</strong> say it in a LinkML-friendly way, <em>without</em> changing what validates?
-		&rarr; change it in <code>master</code> (e.g. <a href="https://github.com/dandi/dandi-schema/pull/437">#437</a>, <a href="https://github.com/dandi/dandi-schema/pull/419">#419</a>)</li>
-	  <li class="fragment">Else teach <strong>pydantic2linkml</strong>
-		(e.g. <a href="https://github.com/dandi/pydantic2linkml/pull/66">p2l#66</a>, <a href="https://github.com/dandi/pydantic2linkml/pull/71">p2l#71</a>)
+	  <li>Can the <strong>Pydantic model</strong> say it in a LinkML-friendly way, <em>without</em> changing what validates?
+		&rarr; change it in <code>master</code> (e.g. <a href="https://github.com/dandi/dandi-schema/pull/437">dandi-schema#437</a>, <a href="https://github.com/dandi/dandi-schema/pull/419">dandi-schema#419</a>)</li>
+	  <li>Else teach <strong>pydantic2linkml</strong>
+		(e.g. <a href="https://github.com/dandi/pydantic2linkml/pull/66">pydantic2linkml#66</a>, <a href="https://github.com/dandi/pydantic2linkml/pull/71">pydantic2linkml#71</a>)
 		or carry it in <strong><code>models_merge.yaml</code></strong></li>
-	  <li class="fragment">Pin the LinkML behavior we rely on with <strong>contract tests</strong>
+	  <li>Pin the LinkML behavior we rely on with <strong>contract tests</strong>
 		(<a href="https://github.com/dandi/dandi-schema/tree/linkml-conversion/tests/linkml_behavior"><code>tests/linkml_behavior/</code></a>)</li>
-	  <li class="fragment">Record durable conclusions in a self-updating
+	  <li>Record durable conclusions in a self-updating
 		<a href="https://github.com/dandi/dandi-schema/blob/linkml-conversion/docs/designs/migration_to_linkml_playbook/findings.md">playbook</a>
 		&mdash; read by humans <em>and</em> AI assistants</li>
 	</ol>
-	<p class="fragment" style="font-size:0.7em;">Pydantic gets <em>simpler</em> along the way &mdash; the eventual flip becomes boring.</p>
+	</aside>
   </section>
 
   <section>
@@ -635,27 +634,27 @@ flowchart LR
 	  <a href="https://github.com/dandi/dandi-schema/issues?q=is%3Aissue%20parent-issue%3Adandi%2Fdandi-schema%23382">sub-issues</a></h3>
 	<div class="issuetree">
 	<ul>
-	  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/388">#388</a> Establish issues for specific groups of problems in converted LinkML
+	  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/388">dandi-schema#388</a> Establish issues for specific groups of problems in converted LinkML
 		<ul>
-		  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/389">#389</a> &ldquo;Impossible to generate slot usage entry&rdquo; (monotonicity)
+		  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/389">dandi-schema#389</a> &ldquo;Impossible to generate slot usage entry&rdquo; (monotonicity)
 			<ul>
-			  <li><span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/405">#405</a> <code>required</code> &middot;
-				<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/406">#406</a> <code>range</code> &middot;
-				<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/407">#407</a> <code>pattern</code> &middot;
-				<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/413">#413</a> <code>readonly</code> &middot;
-				<span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/438">#438</a> revisit #406 after #437</li>
+			  <li><span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/405">dandi-schema#405</a> <code>required</code> &middot;
+				<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/406">dandi-schema#406</a> <code>range</code> &middot;
+				<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/407">dandi-schema#407</a> <code>pattern</code> &middot;
+				<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/413">dandi-schema#413</a> <code>readonly</code> &middot;
+				<span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/438">dandi-schema#438</a> revisit <a href="https://github.com/dandi/dandi-schema/issues/406">dandi-schema#406</a> after <a href="https://github.com/dandi/dandi-schema/pull/437">dandi-schema#437</a></li>
 			</ul></li>
-		  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/390">#390</a> <code>AnyHttpUrl</code> wrap validator &middot;
-			<span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/391">#391</a> &ldquo;after&rdquo; validation functions</li>
-		  <li><span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/393">#393</a> datetime microsecond truncation &middot;
-			<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/395">#395</a> <code>max_length</code> &middot;
-			<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/418">#418</a> &plusmn;inf / NaN</li>
-		  <li><span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/394">#394</a> field <code>title</code>s (used by the web form) &middot;
-			<span class="open">&#9711;</span> <a href="https://github.com/dandi/pydantic2linkml/issues/57">p2l#57</a> notes inherited by subclasses</li>
+		  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/390">dandi-schema#390</a> <code>AnyHttpUrl</code> wrap validator &middot;
+			<span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/391">dandi-schema#391</a> &ldquo;after&rdquo; validation functions</li>
+		  <li><span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/393">dandi-schema#393</a> datetime microsecond truncation &middot;
+			<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/395">dandi-schema#395</a> <code>max_length</code> &middot;
+			<span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/418">dandi-schema#418</a> &plusmn;inf / NaN</li>
+		  <li><span class="closed">&#10004;</span> <a href="https://github.com/dandi/dandi-schema/issues/394">dandi-schema#394</a> field <code>title</code>s (used by the web form) &middot;
+			<span class="open">&#9711;</span> <a href="https://github.com/dandi/pydantic2linkml/issues/57">pydantic2linkml#57</a> notes inherited by subclasses</li>
 		</ul></li>
-	  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/403">#403</a> LinkML-derived JSON Schema working with the Meditor (frontend)</li>
-	  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/404">#404</a> LinkML-derived Pydantic working with the archive backend</li>
-	  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/416">#416</a> tests properly collected</li>
+	  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/403">dandi-schema#403</a> LinkML-derived JSON Schema working with the Meditor (frontend)</li>
+	  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/404">dandi-schema#404</a> LinkML-derived Pydantic working with the archive backend</li>
+	  <li><span class="open">&#9711;</span> <a href="https://github.com/dandi/dandi-schema/issues/416">dandi-schema#416</a> tests properly collected</li>
 	</ul>
 	</div>
 	<p style="font-size:0.5em;">state as of 2026-12-01; the links are live</p>
@@ -677,14 +676,14 @@ flowchart LR
 	<table class="gotchas">
 	  <tr><th>What changed in a subclass</th><th>How we handled it</th></tr>
 	  <tr><td><code>schemaKey: Literal["Person", "Organization", ...]</code></td>
-		<td>single-value <code>Literal</code>s in Pydantic (<a href="https://github.com/dandi/dandi-schema/pull/437">#437</a>);
+		<td>single-value <code>Literal</code>s in Pydantic (<a href="https://github.com/dandi/dandi-schema/pull/437">dandi-schema#437</a>);
 		  <code>designates_type: true</code> via merge file; drop the per-class <code>slot_usage</code></td></tr>
 	  <tr><td><code>required</code> False &rarr; True</td>
-		<td>pydantic2linkml (<a href="https://github.com/dandi/pydantic2linkml/pull/66">p2l#66</a>) + LinkML contract test (<a href="https://github.com/dandi/dandi-schema/issues/405">#405</a>)</td></tr>
+		<td>pydantic2linkml (<a href="https://github.com/dandi/pydantic2linkml/pull/66">pydantic2linkml#66</a>) + LinkML contract test (<a href="https://github.com/dandi/dandi-schema/issues/405">dandi-schema#405</a>)</td></tr>
 	  <tr><td><code>range</code> narrowed (<code>wasGeneratedBy</code>: Activity &rarr; Project)</td>
-		<td><code>models_merge.yaml</code> + contract test (<a href="https://github.com/dandi/dandi-schema/issues/406">#406</a>)</td></tr>
+		<td><code>models_merge.yaml</code> + contract test (<a href="https://github.com/dandi/dandi-schema/issues/406">dandi-schema#406</a>)</td></tr>
 	  <tr><td><code>pattern</code> replaced (<code>PublishedDandiset.id</code>)</td>
-		<td>consolidated Asset/Dandiset models in Pydantic (<a href="https://github.com/dandi/dandi-schema/pull/419">#419</a>) &mdash; no more <code>Published*</code> classes</td></tr>
+		<td>consolidated Asset/Dandiset models in Pydantic (<a href="https://github.com/dandi/dandi-schema/pull/419">dandi-schema#419</a>) &mdash; no more <code>Published*</code> classes</td></tr>
 	</table>
 	<aside class="notes">
 	  Monotonicity is the main design difference: in LinkML refinements are
@@ -700,21 +699,21 @@ flowchart LR
 	  <tr><td><code>max_length=150</code> on <code>str</code></td><td>no direct support
 		(<a href="https://github.com/linkml/linkml/issues/4155">linkml#4155</a>, open)</td>
 		<td>separate length <code>pattern</code> under <code>all_of</code>
-		(<a href="https://github.com/dandi/pydantic2linkml/pull/63">p2l#63</a>, <a href="https://github.com/dandi/dandi-schema/issues/395">#395</a>);
+		(<a href="https://github.com/dandi/pydantic2linkml/pull/63">pydantic2linkml#63</a>, <a href="https://github.com/dandi/dandi-schema/issues/395">dandi-schema#395</a>);
 		<code>gen-pydantic</code> does not enforce it</td></tr>
 	  <tr><td><code>datetime</code> microseconds &ldquo;truncate&rdquo;</td><td>no equivalent</td>
-		<td>accepted (<a href="https://github.com/dandi/dandi-schema/issues/393">#393</a>)</td></tr>
+		<td>accepted (<a href="https://github.com/dandi/dandi-schema/issues/393">dandi-schema#393</a>)</td></tr>
 	  <tr><td><code>float</code> allowing &plusmn;inf / NaN</td><td>not supported</td>
-		<td>accepted (<a href="https://github.com/dandi/dandi-schema/issues/418">#418</a>)</td></tr>
+		<td>accepted (<a href="https://github.com/dandi/dandi-schema/issues/418">dandi-schema#418</a>)</td></tr>
 	  <tr><td><code>AnyHttpUrl</code> wrap validator</td><td><code>range: uri</code></td>
-		<td>open: to test in both generators (<a href="https://github.com/dandi/dandi-schema/issues/390">#390</a>)</td></tr>
+		<td>open: to test in both generators (<a href="https://github.com/dandi/dandi-schema/issues/390">dandi-schema#390</a>)</td></tr>
 	  <tr><td>per-field <code>title</code> overrides (used by the Meditor)</td><td><code>title</code> on slot / slot_usage</td>
-		<td>translated (<a href="https://github.com/dandi/dandi-schema/issues/394">#394</a>)</td></tr>
+		<td>translated (<a href="https://github.com/dandi/dandi-schema/issues/394">dandi-schema#394</a>)</td></tr>
 	  <tr><td>discriminated unions</td><td>no construct</td>
 		<td>patch-queue branch <code>remove-discriminated-unions</code></td></tr>
 	  <tr><td><code>@field_validator</code> / <code>@model_validator</code>
 		(<code>ensure_contact_person_has_email</code>, <code>digest_check</code>, ...)</td><td><code>rules</code>, partially</td>
-		<td>open (<a href="https://github.com/dandi/dandi-schema/issues/391">#391</a>) &mdash; next slide</td></tr>
+		<td>open (<a href="https://github.com/dandi/dandi-schema/issues/391">dandi-schema#391</a>) &mdash; next slide</td></tr>
 	</table>
   </section>
 
@@ -725,14 +724,14 @@ flowchart LR
 		<code>gen-json-schema</code> emits <code>if</code>/<code>then</code> and <strong>rejects</strong>;
 		<code>gen-pydantic</code> keeps them as inert <code>linkml_meta</code> and <strong>accepts</strong>
 		&rarr; custom template, upstream fix, or hand-written validators</li>
-	  <li class="fragment">Same for <code>all_of</code> slot expressions: the <code>max_length</code> pattern (above) is an
+	  <li>Same for <code>all_of</code> slot expressions: the <code>max_length</code> pattern (above) is an
 		<code>allOf</code> in JSON Schema, but only <code>linkml_meta</code> in <code>gen-pydantic</code> output;
 		and its Python-only regex syntax (<code>{,150}</code>, <code>\Z</code>) does not compile in the Meditor's Ajv (<code>/u</code> regexps)</li>
-	  <li class="fragment">Checks reaching into nested objects or dict keys
+	  <li>Checks reaching into nested objects or dict keys
 		(<code>assetsSummary.numberOfBytes</code>, <code>digest["dandi:sha2-256"]</code>) are not cleanly expressible as <code>rules</code></li>
-	  <li class="fragment"><code>gen-json-schema</code> hard-codes draft <strong>2019-09</strong>; Pydantic and the frontend (Ajv) use <strong>2020-12</strong>
+	  <li><code>gen-json-schema</code> hard-codes draft <strong>2019-09</strong>; Pydantic and the frontend (Ajv) use <strong>2020-12</strong>
 		&mdash; mostly cosmetic, since the Meditor strips <code>$schema</code>, until a tuple array appears</li>
-	  <li class="fragment">Without <code>designates_type</code>, a superclass-typed slot <strong>downcasts</strong> a <code>Project</code> to <code>Activity</code> (Pydantic)
+	  <li>Without <code>designates_type</code>, a superclass-typed slot <strong>downcasts</strong> a <code>Project</code> to <code>Activity</code> (Pydantic)
 		or rejects its extra fields (JSON Schema)</li>
 	</ul>
 	<p style="font-size:0.55em;">details, evidence and confidence:
@@ -746,12 +745,12 @@ flowchart LR
 	<ul class="tight" style="font-size:0.75em;">
 	  <li>&#10004; Automated, regenerable Pydantic &rarr; LinkML &rarr; {Pydantic, JSON Schema} pipeline</li>
 	  <li>&#10004; Most conversion-note classes resolved, mostly by cleaning the Pydantic models first</li>
-	  <li>&#9711; Meditor rendering the LinkML-derived JSON Schema (<a href="https://github.com/dandi/dandi-schema/issues/403">#403</a>, open)</li>
-	  <li>&#9711; Archive backend round-tripping through the generated Pydantic without losing metadata (<a href="https://github.com/dandi/dandi-schema/issues/404">#404</a>)</li>
-	  <li>&#9711; Custom validators &rarr; <code>rules</code> that both generators honor (<a href="https://github.com/dandi/dandi-schema/issues/391">#391</a>)</li>
+	  <li>&#9711; Meditor rendering the LinkML-derived JSON Schema (<a href="https://github.com/dandi/dandi-schema/issues/403">dandi-schema#403</a>, open)</li>
+	  <li>&#9711; Archive backend round-tripping through the generated Pydantic without losing metadata (<a href="https://github.com/dandi/dandi-schema/issues/404">dandi-schema#404</a>)</li>
+	  <li>&#9711; Custom validators &rarr; <code>rules</code> that both generators honor (<a href="https://github.com/dandi/dandi-schema/issues/391">dandi-schema#391</a>)</li>
 	  <li>&#9711; <strong>The flip</strong>: <code>models.yaml</code> is the source of truth</li>
 	  <li class="fragment">&rarr; then the payoff: <strong>version-aware validation</strong>, downgrade paths, and
-		&ldquo;unfinished&rdquo; drafts without cheating Pydantic (<a href="https://github.com/dandi/dandi-schema/issues/205">#205</a>)</li>
+		&ldquo;unfinished&rdquo; drafts without cheating Pydantic (<a href="https://github.com/dandi/dandi-schema/issues/205">dandi-schema#205</a>)</li>
 	</ul>
 	<p class="fragment" style="font-size:0.7em;"><strong>Take home:</strong> treat the migration as a <em>regenerable</em> conversion;
 	  let the converter's <code>notes</code> drive the issue tracker; make the source model LinkML-friendly first; pin the LinkML behavior you rely on with tests.</p>
@@ -792,8 +791,8 @@ flowchart LR
   <h3>Questions?</h3>
   <ul class="tight" style="font-size:0.7em;">
 	<li><a href="https://github.com/dandi/dandi-schema">github.com/dandi/dandi-schema</a> &mdash;
-	  migration: <a href="https://github.com/dandi/dandi-schema/issues/382">#382</a>,
-	  tooling: <a href="https://github.com/dandi/dandi-schema/pull/387">#387</a></li>
+	  migration: <a href="https://github.com/dandi/dandi-schema/issues/382">dandi-schema#382</a>,
+	  tooling: <a href="https://github.com/dandi/dandi-schema/pull/387">dandi-schema#387</a></li>
 	<li><a href="https://github.com/dandi/pydantic2linkml">github.com/dandi/pydantic2linkml</a></li>
   </ul>
   <img style="width:220px;margin:0.3em" data-src="pics/2026-linkml-dandi-schema-qrcode.png"/>
