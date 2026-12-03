@@ -1,0 +1,287 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 John Lee -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORINOCO and ORINOCO-Lite</title>
+  <meta name="description" content="Virtual LinkML Symposium 2026, Session 4. A LinkML-modelled knowledge base for research groups.">
+  <meta name="author" content="John Lee">
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="reveal.js/dist/theme/beige.css">
+  <link rel="stylesheet" href="reveal.js/plugin/highlight/monokai.css">
+  <style>
+    .reveal .slides > section { box-sizing: border-box; padding: 25px 40px 54px; }
+    .reveal .slides h2, .reveal .slides h3 { margin-bottom: 0.55em; }
+    .reveal .tight { font-size: 0.82em; }
+    .reveal .tight li + li { margin-top: 0.48em; }
+    .reveal .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: center; }
+    .reveal .split > * { min-width: 0; }
+    .reveal .schema-comparison { align-items: stretch; }
+    .reveal .schema-comparison figure { display: grid; grid-template-rows: auto 1fr auto; }
+    .reveal .schema-comparison h4 { margin: 0 0 0.4em; font-size: 0.85em; }
+    .reveal .schema-comparison pre { display: flex; width: 100%; margin: 0; font-size: 0.5em; }
+    .reveal .schema-comparison pre code { box-sizing: border-box; width: 100%; max-height: none; padding: 0.8em; }
+    .reveal .schema-comparison figcaption { font-size: 0.64em; }
+    .reveal figure { margin: 0; }
+    .reveal .figure img { display: block; width: 100%; height: 525px; object-fit: contain; margin: auto; }
+    .reveal .deployment { grid-template-columns: 1.35fr 1fr; }
+    .reveal .stack-diagram img { height: 430px; }
+    .reveal figcaption, .reveal .sources { font-size: 0.53em; margin: 0.65em 0 0; }
+    .reveal .lede { font-size: 0.85em; }
+    .reveal .title-meta { font-size: 0.67em; }
+    .reveal .takeaway { color: #3c442e; font-weight: bold; font-size: 0.85em; }
+    .reveal .slide-number {
+      right: 22px;
+      bottom: 15px;
+      padding: 8px 13px;
+      background: #eee6d1;
+      color: #3b3425;
+      font: 600 15px/1.25 Arial, sans-serif;
+    }
+    .reveal .slide-number::before { content: "ORINOCO & ORINOCO-Lite / Virtual LinkML Symposium 2026 / "; }
+    .reveal .controls { font-size: 8px; }
+    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 0.4em; }
+    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 0.4em; }
+    @media (max-width: 500px) {
+      .reveal .slide-number { right: 6px; bottom: 8px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section>
+  <a href="https://centerforopenneuroscience.org/">
+    <img data-src="pics/con-ccn-dartmouth-letterhead.svg" alt="Center for Open Neuroscience and Dartmouth College" style="height:150px">
+  </a>
+  <h2>ORINOCO and ORINOCO-Lite</h2>
+  <p class="lede">One LinkML-modelled knowledge base behind a research group’s website, slides, etc.</p>
+  <p><a href="https://dev.centerforopenneuroscience.org/persons/john-lee/">John Lee</a></p>
+  <p class="title-meta">
+    <a href="https://linkml.io/linkml/get-involved/symposium-2026-schedule.html#session-4-linkml-ai-agentic-and-curation-workflows">Virtual LinkML Symposium 2026</a><br>
+    LinkML × AI / agentic and curation workflows · December 3, 2026
+  </p>
+  <a href="https://datasets.datalad.org/centerforopenneuroscience/talks/2026-linkml-orinoco.html">
+    <img data-src="pics/2026-linkml-orinoco-qrcode.svg" alt="QR code for the published deck" style="width:150px;margin:8px">
+  </a>
+  <aside class="notes">
+    <p>0:00–0:45. Hi everyone. I’m John Lee. I work at the Center for Open Neuroscience at Dartmouth, led by Yaroslav Halchenko. We build tools and infrastructure for open neuroscience. Today I’d like to talk about how we’re using a LinkML model to manage our group’s own research information. I’ll describe what we adopted from ORINOCO, what we changed for GitHub, and what we’ve learned from using the records for our site.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>Modeling lab metadata</h3>
+  <div class="split">
+    <ul class="tight">
+      <li>Stephan Heunis presented ORINOCO at the <a href="https://linkml.io/linkml/get-involved/Community-Meetings.html">July 2026 LinkML community meeting</a>.</li>
+      <li>Michael Hanke’s <a href="https://www.psychoinformatics.de/projects/orinoco/">Psychoinformatics group</a> at Forschungszentrum Jülich developed ORINOCO.</li>
+      <li>The schemas come from <a href="https://concepts.datalad.org/#acknowledgements">DataLad Concepts</a> (DFG <a href="https://gepris.dfg.de/project/546006540">TRR 379/Q02</a> and <a href="https://gepris.dfg.de/project/431549029">SFB 1451/INF</a>, and MKW-NRW KP22-106A).</li>
+      <li>At CON we adopted the model for our own lab records (<a href="https://zenodo.org/records/22834596">ReproNim, NIH/NIBIB P41EB019936</a>).</li>
+    </ul>
+    <figure class="figure">
+      <a href="https://www.psychoinformatics.de/">
+        <img data-src="pics/2026-linkml-orinoco/psychoinformatics-20261202.png" alt="Psychoinformatics group website, with research objectives and a graph">
+      </a>
+      <figcaption>Psychoinformatics website · December 2, 2026</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">
+    <p>0:45–1:45. Some of you saw Stephan’s presentation in July. Michael Hanke’s group at Jülich developed ORINOCO. A research group can host it to maintain records of its people, projects, publications and funding, then draw on those same records for a website or report. At CON we adopted the model for our own lab records. I’ll start with what the Things schema gives us, then show how ORINOCO and ORINOCO-Lite handle curation and how we use the records at CON.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>Why LinkML?</h3>
+  <ul class="tight">
+    <li><strong>Progressive semantics.</strong> Start with records a lab can edit. Add links to shared identifiers and vocabularies as they become useful.</li>
+    <li><strong>A single source of truth.</strong> Define the model once and use the same curated records for different outputs.</li>
+    <li><strong>Context for agents.</strong> An agent can read the collection for a one-off task or <a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">propose changes</a> for the group to review.</li>
+  </ul>
+  <aside class="notes">
+    <p>1:45–2:35. Chris Mungall used the phrase “stealth semantics” at this symposium. A lab can work with simple files and gradually take advantage of shared identifiers, vocabularies and knowledge graphs. The same collection can serve multiple applications. For a one-off task, an agent can read the links among projects, people and outputs. An agent can also propose a correction, and the lab can review the YAML change and its sources in a pull request.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>The DataLad Things schema</h3>
+  <p class="lede"><strong>A reusable LinkML model for graph-shaped metadata.</strong><br>
+    Tools can work with unfamiliar records using a structure they already understand.</p>
+  <ul class="tight">
+    <li><strong>Identity.</strong> Every Thing has a <code>pid</code>. Links by ID keep records shallow.</li>
+    <li><strong>Qualified relationships.</strong> A <code>Statement</code> can use a predicate from an existing vocabulary.</li>
+  </ul>
+  <p class="sources"><a href="https://concepts.datalad.org/s/things/v2/about/">About the Things schema</a> · <a href="https://concepts.datalad.org/#related-tools-and-specifications">Related tools and specifications</a></p>
+  <aside class="notes">
+    <p>2:35–3:15. Things is a foundational schema in DataLad Concepts, written in LinkML. If a tool knows how to index records by ID and follow references, it can do that across domains. A qualified relationship names a predicate and points to another Thing. The same structure works for many predicates. Here is what that choice looks like in a LinkML schema.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>Modeling a dataset’s topic</h3>
+  <div class="split schema-comparison">
+    <figure>
+      <h4>Dedicated LinkML slot</h4>
+      <pre><code class="language-yaml">classes:
+  Dataset:
+    slots: [id]
+    attributes:
+      topic:
+        range: Topic
+        inlined: false
+  Topic:
+    slots: [id]
+slots:
+  id:
+    identifier: true</code></pre>
+      <figcaption>The schema names <code>topic</code> and restricts it to a <code>Topic</code> reference.</figcaption>
+    </figure>
+    <figure>
+      <h4>Things v2 (abridged)</h4>
+      <pre><code class="language-yaml">classes:
+  Thing:
+    slots: [pid, characterized_by]
+  Statement:
+    attributes:
+      predicate: {range: Property, required: true}
+      object: {range: Thing, required: true}
+slots:
+  characterized_by:
+    range: Statement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true</code></pre>
+      <figcaption>The record supplies the predicate, such as <code>dcterms:subject</code>, and the topic’s ID.</figcaption>
+    </figure>
+  </div>
+  <p class="sources"><a href="https://linkml.io/linkml/schemas/inlining.html">LinkML references</a> · <a href="https://concepts.datalad.org/s/things/v2/characterized_by/">Things relationships</a> · <a href="https://concepts.datalad.org/s/things/v2/Statement/">Statement</a></p>
+  <aside class="notes">
+    <p>3:15–4:05. The dataset and the topic each have an ID in both examples. On the left, the schema gives the relationship its own slot and specifies which class it can point to. That is easy to read and validate in a known workflow. On the right, a dataset can use the shared Things structure. The record says which predicate applies and points to the topic by ID. The same tools can handle other predicates without a new slot for each one. To enforce rules specific to topics, you need a more specific schema. That shared structure is what the editor and storage tools can build on. ORINOCO puts those pieces together.</p>
+  </aside>
+</section>
+
+<section>
+  <h3 style="margin-bottom:0.2em">ORINOCO</h3>
+  <p class="lede">Organized Research Information: Ontology-mapping, Curation, Orchestration</p>
+  <div class="split deployment">
+    <figure class="figure stack-diagram">
+      <a href="2026-usrse/orinoco-lite_poster.html">
+        <img data-src="2026-usrse/orinoco-lite/assets/orinoco-selfhost-components-poster.svg" alt="ORINOCO services connect metadata editing, the collection and website output">
+      </a>
+      <figcaption>Artwork by Stephan Heunis · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+    </figure>
+    <ul class="tight">
+      <li>Enter or import research metadata</li>
+      <li>Curate records in a shared collection</li>
+      <li>Use the records for websites and reports</li>
+    </ul>
+  </div>
+  <p class="sources"><a href="https://www.psychoinformatics.de/projects/orinoco/">ORINOCO project</a> · <a href="https://github.com/psychoinformatics-de/shacl-vue">SHACL Vue</a> · <a href="https://pypi.org/project/dump-things-service/">Dump Things</a> · <a href="https://www.trr379.de/news/2025-dfg-survey/">TRR 379 survey</a></p>
+  <aside class="notes">
+    <p>4:05–4:50. ORINOCO is the Psychoinformatics group’s self-hosted system for collecting, curating and reusing research metadata. Start at the left of the diagram. LinkML supplies the data model. SHACL Vue is the browser editor. It reads SHACL shapes and turns them into forms for the records. People can edit through that form and software can submit records through the Dump Things API. That service validates, stores and retrieves records. The companion dump-things specification also defines how to store the collection as version-controllable files. The group website queries the curated collection. TRR 379 uses the same kind of infrastructure for its personnel survey.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>ORINOCO-Lite</h3>
+  <div class="split deployment">
+    <figure class="figure stack-diagram">
+      <a href="2026-usrse/orinoco-lite_poster.html">
+        <img data-src="2026-usrse/orinoco-lite/assets/orinoco-lite-components-poster.svg" alt="ORINOCO-Lite uses GitHub repositories, pull requests and CI to curate and publish records">
+      </a>
+      <figcaption>Adapted from Stephan Heunis’s artwork · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+    </figure>
+    <ul class="tight">
+      <li>Same schema and browser editor</li>
+      <li>YAML records in Git</li>
+      <li>Pull requests for review</li>
+    </ul>
+  </div>
+  <p class="sources"><a href="https://github.com/con/dev-centerforopenneuroscience.org/pull/24">Editor-generated proposal</a> · <a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">Agent-assisted proposal</a> · <a href="https://github.com/ORINOCO-Lite">ORINOCO-Lite</a></p>
+  <aside class="notes">
+    <p>4:50–6:05. ORINOCO-Lite is a GitHub-based deployment variation. It keeps the LinkML model and browser editor, and puts the accepted YAML records in Git. A GitHub App handles submissions from the editor. In the editor example, the new objectives and project links become a metadata pull request. A companion site pull request lets CI validate the combined records and check the build. Maintainers review the change, and GitHub Actions builds the site from accepted records. A lab can also work directly in Git, as in Yarik’s agent-assisted additions. For repeatable imports, a source adapter maps an external source to proposed changes that people can review.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>Using the records for CON’s website</h3>
+  <div class="split">
+    <figure class="figure">
+      <a href="https://dev.centerforopenneuroscience.org/projects/datalad/">
+        <img data-src="pics/2026-linkml-orinoco/con-datalad-20261202.png" alt="Excerpts of Part of, People and Outputs on the DataLad project page">
+      </a>
+      <figcaption>DataLad project page · Lite development site</figcaption>
+    </figure>
+    <figure class="figure">
+      <a href="https://centerforopenneuroscience.org/explore/">
+        <img data-src="pics/2026-linkml-orinoco/con-main-explore-20261202.png" alt="CON graph explorer showing relationships in the research metadata collection">
+      </a>
+      <figcaption>Explore · main CON website</figcaption>
+    </figure>
+  </div>
+  <p class="sources">Captured December 2, 2026</p>
+  <aside class="notes">
+    <p>6:05–7:10. On the left is a page from the Lite development site. Hugo renders the links to CON and ReproNim, the project leads, and research outputs from the records. On the right is Explore on our main website, which also uses the CON records. It lets you browse the links and can show the Psychoinformatics collection alongside ours. We’d like to explore linking records across ReproNim where groups identify the same people or projects.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>What worked at CON</h3>
+  <ul class="tight">
+    <li><strong>Reuse in the existing site.</strong> The <a href="https://centerforopenneuroscience.org/">main CON website</a> draws its people and projects pages from the same records.</li>
+    <li><strong>The same tools in a different deployment.</strong> In ORINOCO-Lite we reused the model and editor and brought validation and review into GitHub.</li>
+    <li><strong>Room to link across groups.</strong> We’d like to explore linking records across ReproNim.</li>
+  </ul>
+  <p class="sources"><a href="https://github.com/con/centerforopenneuroscience.org/pull/95">Main website’s use of the records</a> · <a href="https://github.com/ORINOCO-Lite/orinoco-lite-template">ORINOCO-Lite template</a></p>
+  <aside class="notes">
+    <p>7:10–8:15. There are two ways we’ve used this at CON. We’re trying a GitHub deployment that adapts the upstream model and tools. Our existing website also uses the records for its people and projects pages. That’s already valuable for us, independent of which deployment we maintain long term. As the records improve, we can also explore how to link them with records from other groups.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>What still takes work</h3>
+  <ul class="tight">
+    <li><strong>File granularity.</strong> One YAML file per person, project or publication can spread a single proposed change across many files.</li>
+    <li><strong>Provenance in review.</strong> Machine-generated annotations were too verbose in record diffs. We moved them into companion files.</li>
+    <li><strong>Keeping Lite close to ORINOCO.</strong> A thin GitHub adaptation still has to keep up as the upstream project evolves.</li>
+  </ul>
+  <p class="takeaway">How are others handling file granularity and provenance when people review changes?</p>
+  <p class="sources"><a href="https://github.com/ORINOCO-Lite/orinoco-lite-dev/blob/main/docs/agents/contract/source-adapters.md">Source adapters and provenance overlays</a> · <a href="https://github.com/monarch-initiative/mechmaker">Related work: MechMaker</a></p>
+  <p class="sources">Thanks to Michael Hanke, Stephan Heunis and the Psychoinformatics group, Isaac To, Yaroslav Halchenko, and the LinkML community.</p>
+  <aside class="notes">
+    <p>8:15–9:35. A change that adds a project and its people can span several YAML files. That makes it harder to see the change as a whole. We also found that machine annotations overwhelmed the facts we wanted a person to review. The source-adapter design puts them in companion files and joins them back for validation and the RDF view. Upstream is moving quickly, so we are still learning how much work it takes to keep the GitHub adaptation small. I’d like feedback from people trying similar workflows, especially on how they balance file granularity, provenance and review.</p>
+  </aside>
+</section>
+
+</div>
+</div>
+<script src="reveal.js/dist/reveal.js"></script>
+<script src="reveal.js/plugin/notes/notes.js"></script>
+<script src="reveal.js/plugin/markdown/markdown.js"></script>
+<script src="reveal.js/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    width: 1400,
+    height: 1050,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 1.0,
+    progress: true,
+    history: true,
+    center: true,
+    controls: true,
+    controlsLayout: 'edges',
+    scrollActivationWidth: null,
+    slideNumber: 'c',
+    pdfMaxPagesPerSlide: 1,
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+  });
+</script>
+</body>
+</html>
