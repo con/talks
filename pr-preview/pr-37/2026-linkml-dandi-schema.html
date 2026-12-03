@@ -106,30 +106,59 @@
 </section>
 
 <!-- ===================================================================== -->
+<!-- Lead-in: what and why                                                 -->
+<!-- ===================================================================== -->
+
+<section>
+  <section data-background-gradient="radial-gradient(white, #f7dfd3)">
+	<h2>In the next 10 minutes</h2>
+	<ol style="font-size:0.95em;">
+	  <li><strong>DANDI</strong>: an archive you can use</li>
+	  <li><strong>One Pydantic model</strong> &mdash; many consumers, tangled</li>
+	  <li><strong>LinkML</strong>: one declarative source, generated everything</li>
+	  <li><strong>Your feedback</strong>: prior art? can LinkML say what we need?</li>
+	</ol>
+	<aside class="notes">
+	  Let people know of the archive; describe the complexity we face and how
+	  we managed it; why we think LinkML will help; and ask for feedback on
+	  prior art and on whether our expectations of LinkML can be met by the
+	  schema language.
+	</aside>
+  </section>
+</section>
+
+<!-- ===================================================================== -->
 <!-- DANDI: one slide (+ backup)                                            -->
 <!-- ===================================================================== -->
 
 <section>
   <section>
 	<h3>DANDI &mdash; BRAIN Initiative archive for neurophysiology</h3>
-	<a href="https://dandiarchive.org/"><img data-src="pics/borrowed/dandiarchive-webshote-20261008.png" style="width:1000px;margin:0;"/></a>
+	<a href="https://dandiarchive.org/"><img data-src="pics/borrowed/dandiarchive-webshot-20261202.png" style="width:1000px;margin:0;"/></a>
 	<ul class="tight" style="font-size:0.75em;">
 	  <li>Live since 2019 (MIT, <strong>Dartmouth/CON</strong>, Kitware, CatalystNeuro, ...)</li>
-	  <li><a href="https://dandiarchive.org/dandiset">Over 1,200 Dandisets</a>, over 2.5&nbsp;PB
-		(<a href="https://stats.dandiarchive.org">stats.dandiarchive.org</a>)</li>
-	  <li>Data in community standards: <a href="https://nwb.org">NWB</a>, <a href="https://bids.neuroimaging.io">BIDS</a>, OME-Zarr, ...</li>
+	  <li><a href="https://stats.dandiarchive.org/">686 public + 221 embargoed Dandisets</a>, 3.2&nbsp;PB, 20+ species
+		&mdash; and <a href="https://usage.dandiarchive.org/">over 17&nbsp;PB streamed/downloaded</a></li>
+	  <li>Data in community standards: <a href="https://nwb.org">NWB</a>, <a href="https://bids.neuroimaging.io">BIDS</a>, <a href="https://ngff.openmicroscopy.org/">OME-Zarr</a>, ...</li>
 	  <li><em>Metadata</em> about Dandisets and their assets: <a href="https://github.com/dandi/dandi-schema"><code>dandi-schema</code></a> &mdash; today's subject</li>
 	</ul>
 	<aside class="notes">
 	  One slide on DANDI.  The data standards (NWB, BIDS) describe the
 	  files; dandi-schema describes the dataset ("Dandiset") and each
 	  asset in it, and is what the archive itself runs on.
+	  Numbers as of 2026-12-02 from stats.dandiarchive.org and
+	  usage.dandiarchive.org.
 	</aside>
   </section>
 
   <section>
-	<h3>What data is in DANDI</h3>
-	<img style="height:850px" data-src="pics/dandi-slide-modalities.svg"/>
+	<h3>What is in DANDI <small>(<a href="https://stats.dandiarchive.org/">stats.dandiarchive.org</a>, 2026-12-02)</small></h3>
+	<a href="https://stats.dandiarchive.org/"><img style="height:860px;margin:0;" data-src="pics/borrowed/dandi-stats-20261202.png"/></a>
+  </section>
+
+  <section>
+	<h3>How much it is used <small>(<a href="https://usage.dandiarchive.org/">usage.dandiarchive.org</a>, 2026-12-02)</small></h3>
+	<a href="https://usage.dandiarchive.org/"><img style="width:1250px;margin:0;" data-src="pics/borrowed/dandi-usage-20261202.png"/></a>
   </section>
 
   <section>
@@ -143,26 +172,173 @@
 <!-- ===================================================================== -->
 
 <section>
+  <section data-background="pics/survive5+-whatisyour1.png" data-background-opacity="0.9" data-background-size="50%" data-background-position="top 10px left 10px">
+	<div style="margin-left:52%;text-align:left;">
+	<h3>dandi-schema</h3>
+	<ol class="tight" style="font-size:0.75em;">
+	  <li><strong>Describes</strong> Dandisets and Assets</li>
+	  <li><strong>Harmonizes</strong> across standards</li>
+	  <li><strong>Serializes</strong> to JSON Schema + JSON-LD</li>
+	  <li><strong>Validates</strong></li>
+	  <li><strong>Drives</strong> the metadata editor</li>
+	  <li><strong>Presents</strong> landing pages</li>
+	  <li><strong>Links</strong> data: JSON-LD, DOIs</li>
+	</ol>
+	</div>
+	<aside class="notes">
+	  "What is your function in life?" (Survive Style 5+).  Each function
+	  gets one slide next.
+	</aside>
+  </section>
+</section>
+
+<section>
   <section>
-	<h3>dandi-schema: function in life</h3>
-	<ul class="tight" style="font-size:0.75em;">
-	  <li>Describes a <strong>Dandiset</strong> and its <strong>Assets</strong>:
-		contributors, funding, license, species, approaches, measurement techniques, provenance, ...
-		<br/><small>&rarr; <a href="https://github.com/dandi/dandi-schema/blob/master/dandischema/models.py"><code>dandischema/models.py</code></a>: ~2,100 lines of <strong>Pydantic</strong> models</small></li>
-	  <li class="fragment"><strong>Serialized</strong> per release into <a href="https://github.com/dandi/schema/tree/master/releases">JSON Schema</a>
-		(<code>dandiset.json</code>, <code>asset.json</code>, ...) + a <strong>JSON-LD</strong> <code>context.json</code>
-		(schema.org, PROV, DataCite, SPDX, ORCID, ROR)</li>
-	  <li class="fragment"><strong>Validates</strong> (some aspects of) submissions &mdash; in
-		<a href="https://github.com/dandi/dandi-cli">dandi-cli</a> on upload, in the
-		<a href="https://github.com/dandi/dandi-archive">archive</a> backend before <em>publish</em>
-		<br/><small>file contents are left to other validators (NWB Inspector, BIDS validator, ...)</small></li>
-	  <li class="fragment"><strong>Drives the web UI</strong>: the
-		<a href="https://github.com/dandi/dandi-archive/tree/master/web/src/components/Meditor">Meditor</a>
-		(metadata editor, a <a href="https://github.com/koumoul-dev/vuetify-jsonschema-form">vjsf</a> form generated from the JSON Schema)
-		and <a href="https://dandiarchive.org/dandiset/000003">dataset landing pages</a></li>
-	  <li class="fragment"><strong>Linked data</strong>: every version's metadata dumped as
-		<a href="https://dandiarchive.s3.us-east-2.amazonaws.com/dandisets/000003/0.260218.2052/dandiset.jsonld">JSON-LD</a> on S3;
-		DataCite records for DOIs</li>
+	<h3>Describes: Pydantic models in <a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/models.py"><code>models.py</code></a></h3>
+	<pre style="width:95%;font-size:0.5em;"><code class="python" data-trim>
+# https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/models.py#L1702-L1720
+class Dandiset(CommonModel):
+    ...
+    name: str = Field(
+        title="Dandiset title",
+        description="A title associated with the Dandiset.",
+        max_length=150,
+        json_schema_extra={"nskey": "schema"},
+    )
+    description: str = Field(
+        description="A description of the Dandiset",
+        max_length=10000,
+        json_schema_extra={"nskey": "schema"},
+    )
+    contributor: List[
+        Annotated[Union[Person, Organization], Field(discriminator="schemaKey")]
+    ] = Field(
+        title="Dandiset contributors",
+        description="People or Organizations that have contributed to this Dandiset.",
+        json_schema_extra={"nskey": "schema"},
+        min_length=1,
+    )
+	</code></pre>
+	<ul class="tight" style="font-size:0.7em;">
+	  <li>~2,100 lines: <code>Dandiset</code>, <code>Asset</code>, <code>Person</code>, <code>Organization</code>, <code>Activity</code>, ...
+		&mdash; contributors, funding, license, species, approaches, techniques, provenance</li>
+	  <li><code>nskey</code>, <code>title</code>, <code>readOnly</code>: hints for JSON-LD and the web form</li>
+	</ul>
+  </section>
+</section>
+
+<section>
+  <section>
+	<h3>Harmonizes: one record across standards</h3>
+	<div class="mermaid"><pre>
+%%{init: {'theme': 'base', 'flowchart': {'htmlLabels': false}, 'themeVariables': {'fontSize': '22px', 'primaryColor': '#fdf6e3', 'lineColor': '#555'}}}%%
+flowchart LR
+    NWB["NWB files"]
+    BIDS["BIDS datasets&lt;br/&gt;+ HED"]
+    Z["OME-Zarr"]
+    X["dandi-cli&lt;br/&gt;extract + validate"]
+    A["Asset records&lt;br/&gt;automatic extracts"]
+    R["one validation report&lt;br/&gt;NWB Inspector, BIDS,&lt;br/&gt;HED, OME-Zarr, ..."]
+    H["humans + AI&lt;br/&gt;in the Meditor"]
+    D["Dandiset record&lt;br/&gt;curated"]
+    S["dandi-schema&lt;br/&gt;models"]
+    NWB --> X
+    BIDS --> X
+    Z --> X
+    X --> A
+    X --> R
+    H --> D
+    A --> S
+    D --> S
+    click X href "https://github.com/dandi/dandi-cli/tree/0.84.0/dandi/validate" _blank
+    click A href "https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/metadata/nwb.py" _blank
+    click S href "https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/models.py" _blank
+    style S fill:#f7dfd3,stroke:#c0392b,stroke-width:2px
+	</pre></div>
+	<ul class="tight" style="font-size:0.7em;">
+	  <li><strong>Assets</strong>: extracted automatically from the files in their standards
+		(<a href="https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/metadata/nwb.py">NWB</a>,
+		<a href="https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/files/bids.py">BIDS</a>)</li>
+	  <li><strong>Dandisets</strong>: edited by humans (and now AI) in the Meditor</li>
+	  <li>The schema validates only those <em>records</em>; the files go through their own validators,
+		whose results we harmonize into <a href="https://github.com/dandi/dandi-cli/tree/0.84.0/dandi/validate">one report</a></li>
+	</ul>
+  </section>
+</section>
+
+<section>
+  <section>
+	<h3>Serializes: <a href="https://github.com/dandi/schema/tree/master/releases">JSON Schema + JSON-LD context</a> per release</h3>
+	<div style="display:flex;gap:0.5em;align-items:flex-start;">
+	  <div style="flex:1.3;">
+		<a href="https://github.com/dandi/schema/blob/master/releases/0.8.0/dandiset.json"><img data-src="pics/borrowed/dandi-schema-jsonschema-0.8.0-20261202.png" style="width:100%;margin:0;"/></a>
+	  </div>
+	  <div style="flex:1;font-size:0.65em;text-align:left;">
+		<ul class="tight">
+		  <li><a href="https://github.com/dandi/schema"><code>dandi/schema</code></a>: per schema version,
+			<code>dandiset.json</code>, <code>asset.json</code>, <code>published-*.json</code>, <code>context.json</code></li>
+		  <li>published by CI from <code>models.py</code> (<a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/metadata.py#L133"><code>publish_model_schemata()</code></a>)</li>
+		  <li>JSON-LD context maps to schema.org, PROV, DataCite, SPDX, ORCID, ROR, PATO, RRID, ...</li>
+		  <li>schema version (0.8.0) &ne; library version (0.14.0)</li>
+		</ul>
+	  </div>
+	</div>
+  </section>
+</section>
+
+<section>
+  <section>
+	<h3>Validates: <a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/metadata.py#L241"><code>validate()</code></a> &mdash; on upload and before publish</h3>
+	<ul class="tight" style="font-size:0.72em;">
+	  <li><a href="https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/upload.py">dandi-cli</a> validates asset records before uploading</li>
+	  <li>the <a href="https://github.com/dandi/dandi-archive/blob/v1.2.6/dandiapi/api/services/metadata/__init__.py">archive backend</a>
+		validates every record, with Pydantic <em>and</em> JSON Schema (<code>json_validation=True</code>)</li>
+	  <li>invalid &rarr; <strong>Publish is blocked</strong>; errors shown next to the Dandiset</li>
+	</ul>
+  </section>
+</section>
+
+<section>
+  <section>
+	<h3>Drives the <a href="https://github.com/dandi/dandi-archive/tree/v1.2.6/web/src/components/Meditor">Meditor</a>: a form generated from the JSON Schema</h3>
+	<a href="https://dandiarchive.org/dandiset/000003"><img data-src="pics/borrowed/dandiarchive-meditor-000003-20261202.png" style="width:1150px;margin:0;"/></a>
+	<ul class="tight" style="font-size:0.7em;">
+	  <li><a href="https://github.com/koumoul-dev/vuetify-jsonschema-form">vjsf</a> renders the form; tabs, titles and read-only fields come from the schema</li>
+	  <li>note the &ldquo;BETA FEATURE: TRY AI ASSISTED METADATA EDITING&rdquo;</li>
+	</ul>
+  </section>
+</section>
+
+<section>
+  <section>
+	<h3>Presents: <a href="https://github.com/dandi/dandi-archive/tree/v1.2.6/web/src/components/DLP">Dandiset landing pages</a></h3>
+	<a href="https://dandiarchive.org/dandiset/000003"><img data-src="pics/borrowed/dandiarchive-dlp-000003-20261202.png" style="width:1150px;margin:0;"/></a>
+  </section>
+</section>
+
+<section>
+  <section>
+	<h3>Links: <a href="https://dandiarchive.s3.us-east-2.amazonaws.com/dandisets/000003/0.261122.2143/dandiset.jsonld">JSON-LD</a> for each version, and DataCite DOIs</h3>
+	<pre style="width:95%;font-size:0.5em;"><code class="json" data-trim>
+{
+  "@context": "https://raw.githubusercontent.com/dandi/schema/master/releases/0.6.0/context.json",
+  "id": "DANDI:000003/0.261122.2143",
+  "schemaKey": "Dandiset",
+  "doi": "10.48324/dandi.000003/0.261122.2143",
+  "license": ["spdx:CC-BY-4.0"],
+  "about": [{"schemaKey": "Anatomy", "name": "hippocampus",
+             "identifier": "UBERON:0002421"}],
+  "contributor": [{"schemaKey": "Person", "name": "Senzai, Yuta",
+                   "identifier": "0000-0002-2990-9889",
+                   "roleName": ["dcite:Author", "dcite:ContactPerson", ...],
+                   "affiliation": [{"identifier": "https://ror.org/005dvqh91", ...}]},
+                  ...],
+  ...
+}
+	</code></pre>
+	<ul class="tight" style="font-size:0.7em;">
+	  <li>dumped to S3 for every version; each published version gets a
+		<a href="https://doi.org/10.48324/dandi.000003/0.261122.2143">DataCite DOI</a> built from the same record</li>
 	</ul>
   </section>
 
@@ -193,12 +369,20 @@ flowchart TB
     BE --> LD
     BE --> PUB
 
+    click P href "https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/models.py" _blank
+    click J href "https://github.com/dandi/schema/tree/master/releases" _blank
+    click CLI href "https://github.com/dandi/dandi-cli/tree/0.84.0" _blank
+    click V href "https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/metadata.py#L241" _blank
+    click BE href "https://github.com/dandi/dandi-archive/blob/v1.2.6/dandiapi/api/services/metadata/__init__.py" _blank
+    click ME href "https://github.com/dandi/dandi-archive/tree/v1.2.6/web/src/components/Meditor" _blank
+    click DLP href "https://github.com/dandi/dandi-archive/tree/v1.2.6/web/src/components/DLP" _blank
+    click LD href "https://dandiarchive.s3.us-east-2.amazonaws.com/dandisets/000003/0.261122.2143/dandiset.jsonld" _blank
+
     style P fill:#f7dfd3,stroke:#c0392b,stroke-width:2px
     style J fill:#eee8f7,stroke:#6a4b8a
 	</pre></div>
-	<p style="font-size:0.55em;">adapted from
-	  <a href="https://docs.dandiarchive.org/developer-guide/integrate-external-services/">docs.dandiarchive.org &rarr; Integrate External Services</a>
-	  (Isaac To, <a href="https://github.com/dandi/dandi-docs/pull/176">dandi-docs#176</a>)</p>
+	<p style="font-size:0.55em;">boxes are links; adapted from
+	  <a href="https://docs.dandiarchive.org/developer-guide/integrate-external-services/">docs.dandiarchive.org &rarr; Integrate External Services</a></p>
 	<aside class="notes">
 	  One Pydantic model is the root; JSON Schema is a derived
 	  serialization, but it is what the web UI and any non-Python
@@ -215,7 +399,7 @@ flowchart TB
 		&rarr; Meditor happily accepts what the backend then rejects (and blocks publishing)</li>
 	</ul>
 	<pre style="width:95%;font-size:0.5em;"><code class="python" data-trim>
-# https://github.com/dandi/dandi-schema/blob/0eb4d69c/dandischema/models.py#L1680-L1691
+# https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/models.py#L1653-L1664
     @field_validator("contributor")
     @classmethod
     def contributor_musthave_contact(
@@ -230,18 +414,20 @@ flowchart TB
         return values
 	</code></pre>
 	<ul class="tight" style="font-size:0.72em;">
-	  <li class="fragment"><strong>Two validators disagreed</strong> (e.g. Pydantic took datetimes without a timezone, JSON Schema did not)
-		&rarr; <a href="https://github.com/dandi/dandi-schema/blob/master/dandischema/metadata.py">validate()</a> can check both, to be conservative</li>
-	  <li class="fragment"><strong>One version at a time</strong>: archive and CLI pin an exact dandi-schema release;
-		schema version (<a href="https://github.com/dandi/schema/tree/master/releases">0.8.0</a>) &ne; library version
-		(<a href="https://github.com/dandi/dandi-schema/releases">0.14.0</a>)</li>
-	  <li class="fragment"><code>migrate()</code> can only <strong>upgrade</strong> &rarr; we need <strong>downgrade</strong> too, and to
-		validate against / use <strong>version-specific schemas</strong></li>
+	  <li class="fragment"><strong>Two validators disagreed</strong> (e.g. Pydantic took datetimes without a timezone, JSON Schema did not; <a href="https://github.com/dandi/dandi-schema/issues/284">dandi-schema#284</a>)
+		&rarr; <a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/metadata.py#L241"><code>validate()</code></a> can check both, to be conservative</li>
+	  <li class="fragment"><strong>One &ldquo;current&rdquo; version</strong>: records are validated only against the schema version the code was built with
+		&rarr; <a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/metadata.py#L303"><code>migrate()</code></a> them up,
+		or down by stripping newer fields where possible</li>
+	  <li class="fragment">dandi-cli does not pin a dandi-schema release, so it
+		<a href="https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/dandiapi.py#L751">checks the server's version</a> and
+		<a href="https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/dandiapi.py#L857">downgrades metadata on upload</a>
+		(<a href="https://github.com/dandi/dandi-schema/issues/343">dandi-schema#343</a>)</li>
 	</ul>
 	<aside class="notes">
 	  Every schema change ripples through dandi-cli, the archive backend,
-	  and the frontend simultaneously.  Neighboring versions should be able
-	  to talk: e.g. a newly added optional field could be dropped on downgrade.
+	  and the frontend simultaneously.  We validate against one version
+	  only, so everything else has to be migrated to it first.
 	</aside>
   </section>
 </section>
@@ -256,18 +442,13 @@ flowchart TB
 	<ul class="tight" style="font-size:0.8em;">
 	  <li><strong>One declarative source of truth</strong>, language-neutral &mdash; Pydantic, JSON Schema,
 		JSON-LD context, SHACL/OWL, docs all <em>generated</em></li>
-	  <li class="fragment"><strong>Constraints as data, not code</strong> (<code>pattern</code>, <code>required</code>,
+	  <li><strong>Constraints as data, not code</strong> (<code>pattern</code>, <code>required</code>,
 		<a href="https://linkml.io/linkml/schemas/advanced.html#rules"><code>rules</code></a>, ...)
 		&rarr; the same checks everywhere: CLI, backend, web form</li>
-	  <li class="fragment"><strong>Versioned schema artifacts</strong> &rarr; validate against a specific version, compare versions, tooling for migrations</li>
-	  <li class="fragment"><strong>Shared language with neighbors</strong>: BICAN, AIND,
-		<a href="https://concepts.datalad.org/">concepts.datalad.org</a>/ORINOCO, ... and the LinkML community</li>
+	  <li><strong>Versioned schema artifacts</strong> &rarr; validate against a specific version, compare versions, tooling for migrations</li>
+	  <li><strong>Shared language with neighbors</strong>: BICAN, AIND,
+		<a href="https://concepts.datalad.org/">concepts.datalad.org</a>, ... and the LinkML community</li>
 	</ul>
-	<p class="fragment" style="font-size:0.7em;">
-	  Not the first try: <a href="https://github.com/dandi/dandi-schema/pull/240">dandi-schema#240</a> (2024) &mdash;
-	  with a converter forked from <a href="https://github.com/DailyDreaming/linkml-aind-model">linkml-aind-model</a>
-	  (Lon Blauvelt, LinkML hackathon) &rarr; became <a href="https://github.com/dandi/pydantic2linkml"><strong>pydantic2linkml</strong></a>
-	</p>
   </section>
 
   <section>
@@ -290,65 +471,28 @@ flowchart TB
   </section>
 </section>
 
+<section data-background="pics/202402xx-linkml-fruits.jpg" data-background-size="cover" data-background-opacity="0.85">
+  <h3 style="background:rgba(255,255,255,0.8);padding:0.3em;margin-top:6em;">While others were creating new cool tools,<br/>I was into fruits</h3>
+  <p style="background:rgba(255,255,255,0.8);padding:0.2em;font-size:0.6em;">LinkML workshop, Berkeley, February 2024</p>
+</section>
+
 <section>
   <section>
-	<div class="faces" data-people="isaac-to john-lee yaroslav-halchenko">
-	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#isaac_to_" target="_blank" title="Isaac To — Software Developer"><img data-src="pics/con-whoweare/isaac-to.jpg" alt="Isaac To"/></a>
-	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#john_lee_" target="_blank" title="John Lee — Research Software Engineer"><img data-src="pics/con-whoweare/john-lee.jpg" alt="John Lee"/></a>
-	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#yaroslav_o_halchenko_" target="_blank" title="Yaroslav O. Halchenko — Founding Director"><img data-src="pics/con-whoweare/yaroslav-halchenko.jpg" alt="Yaroslav O. Halchenko"/></a>
-	</div>
-	<h3>Setup: a regenerable conversion, not a one-time port</h3>
-	<div class="mermaid"><pre>
-%%{init: {'theme': 'base', 'flowchart': {'htmlLabels': false}, 'themeVariables': {'fontSize': '22px', 'primaryColor': '#fdf6e3', 'lineColor': '#555'}}}%%
-flowchart LR
-    M["models.py&lt;br/&gt;Pydantic, from master"]
-    Q["patch-queue&lt;br/&gt;branches"]
-    MG["models_merge.yaml&lt;br/&gt;models_overlay.yaml"]
-    P2L["pydantic2linkml&lt;br/&gt;+ sanitize-yaml"]
-    Y["models.yaml&lt;br/&gt;LinkML + notes"]
-    GP["gen-pydantic&lt;br/&gt;+ templates"]
-    GJ["gen-json-schema"]
-    CMP(["compare:&lt;br/&gt;tests, schema diff,&lt;br/&gt;all Dandisets"])
-    M --> P2L
-    Q --> P2L
-    MG --> P2L
-    P2L --> Y
-    Y --> GP --> CMP
-    Y --> GJ --> CMP
-    CMP -. "fix &amp; regenerate" .-> M
-
-    style Y fill:#eee8f7,stroke:#6a4b8a,stroke-width:2px
-    style P2L fill:#f7dfd3,stroke:#c0392b
-	</pre></div>
-	<ul class="tight" style="font-size:0.6em;">
-	  <li>sources on branch <a href="https://github.com/dandi/dandi-schema/tree/linkml-conversion"><code>linkml-conversion</code></a>
-		(<a href="https://github.com/dandi/dandi-schema/pull/387">PR #387</a>: tooling), tracking <code>master</code>
-		+ a &ldquo;poor man's patch queue&rdquo; of branches (e.g. <code>remove-discriminated-unions</code>)</li>
-	  <li>outputs on branch <a href="https://github.com/dandi/dandi-schema/tree/linkml-auto-converted"><code>linkml-auto-converted</code></a>
-		(<a href="https://github.com/dandi/dandi-schema/pull/381">PR #381</a>: preview, <strong>never to be merged</strong>)</li>
-	  <li>fix: in Pydantic first, or pydantic2linkml, or the merge file, or upstream LinkML</li>
+	<h3>pydantic2linkml: started at that workshop</h3>
+	<ul class="tight" style="font-size:0.72em;">
+	  <li>Initiated by <a href="https://github.com/DailyDreaming">Lon Blauvelt</a> (UCSC) at the LinkML workshop, Berkeley, February 2024:
+		a Pydantic&rarr;LinkML converter for the <a href="https://github.com/DailyDreaming/linkml-aind-model">AIND model</a></li>
+	  <li>Forked there as <a href="https://github.com/dandi/pydantic2linkml"><strong>dandi/pydantic2linkml</strong></a>;
+		<a href="https://centerforopenneuroscience.org/whoweare#isaac_to_">Isaac To</a> took it over in May 2024 and has extended it since</li>
 	</ul>
-	<p style="font-size:0.55em;">
-	  driver: <a href="https://github.com/dandi/dandi-schema/blob/linkml-conversion/tools/linkml_conversion"><code>tools/linkml_conversion</code></a> &middot;
-	  output: <a href="https://github.com/dandi/dandi-schema/blob/linkml-auto-converted/dandischema/models.yaml"><code>models.yaml</code></a>
-	</p>
-	<aside class="notes">
-	  The script merges the tooling branch and a "poor man's patch queue"
-	  of branches into linkml-auto-converted and regenerates everything,
-	  so the conversion always reflects the current Pydantic source.
-	</aside>
-  </section>
-
-  <section>
-	<h3>pydantic2linkml + tune-ups</h3>
 	<pre style="width:95%;font-size:0.5em;"><code class="bash" data-trim>
-pydantic2linkml -M models_merge.yaml -O models_overlay.yaml dandischema.models \
+pydantic2linkml -M dandischema/models_merge.yaml -O dandischema/models_overlay.yaml dandischema.models \
   | sed ... | tools/linkml_conversion_tools/sanitize-yaml > dandischema/models.yaml
 	</code></pre>
 	<div style="display:flex;gap:1em;">
 	<div style="flex:1;font-size:0.6em;text-align:left;">
 	  <ul class="tight">
-		<li><a href="https://github.com/dandi/pydantic2linkml">pydantic2linkml</a> walks the <em>pydantic-core</em> schema of each model and field</li>
+		<li>walks the <em>pydantic-core</em> schema of each model and field</li>
 		<li>what it cannot express, it leaves as <strong><code>notes:</code></strong> right in <code>models.yaml</code> &mdash; an inventory of the gaps</li>
 		<li><code>-M</code>/<code>-O</code>: what is not (yet) in Pydantic &mdash; prefixes, <code>designates_type</code>, range overrides</li>
 		<li><code>sanitize-yaml</code>: drop notes we triaged as acceptable</li>
@@ -379,11 +523,101 @@ classes:
 
 <section>
   <section>
-	<h3>The loop: identify, fix at the Pydantic level first, circle back</h3>
+	<div class="faces" data-people="isaac-to john-lee yaroslav-halchenko">
+	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#isaac_to_" target="_blank" title="Isaac To — Software Developer"><img data-src="pics/con-whoweare/isaac-to.jpg" alt="Isaac To"/></a>
+	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#john_lee_" target="_blank" title="John Lee — Research Software Engineer"><img data-src="pics/con-whoweare/john-lee.jpg" alt="John Lee"/></a>
+	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#yaroslav_o_halchenko_" target="_blank" title="Yaroslav O. Halchenko — Founding Director"><img data-src="pics/con-whoweare/yaroslav-halchenko.jpg" alt="Yaroslav O. Halchenko"/></a>
+	</div>
+	<h3>Setup: a regenerable conversion, not a one-time port</h3>
+	<div class="mermaid"><pre>
+%%{init: {'theme': 'base', 'flowchart': {'htmlLabels': false}, 'themeVariables': {'fontSize': '22px', 'primaryColor': '#fdf6e3', 'lineColor': '#555'}}}%%
+flowchart LR
+    M["models.py&lt;br/&gt;Pydantic, from master"]
+    Q["patch-queue&lt;br/&gt;branches"]
+    MG["models_merge.yaml&lt;br/&gt;models_overlay.yaml"]
+    P2L["pydantic2linkml&lt;br/&gt;+ sanitize-yaml"]
+    Y["models.yaml&lt;br/&gt;LinkML + notes"]
+    LK["LinkML&lt;br/&gt;generators"]
+    GP["gen-pydantic&lt;br/&gt;+ templates"]
+    GJ["gen-json-schema"]
+    CMP(["analyze:&lt;br/&gt;tests, schema diff,&lt;br/&gt;all Dandisets"])
+    M --> P2L
+    Q --> P2L
+    MG --> P2L
+    P2L --> Y
+    Y --> LK
+    LK --> GP --> CMP
+    LK --> GJ --> CMP
+    CMP -. "make LinkML-friendlier &amp; regenerate" .-> M
+    CMP -. "issues &amp; PRs" .-> LK
+
+    click M href "https://github.com/dandi/dandi-schema/blob/master/dandischema/models.py" _blank
+    click P2L href "https://github.com/dandi/pydantic2linkml" _blank
+    click Y href "https://github.com/dandi/dandi-schema/blob/linkml-auto-converted/dandischema/models.yaml" _blank
+    click LK href "https://github.com/linkml/linkml" _blank
+    click CMP href "https://github.com/dandi/dandisets-linkml-status/blob/main/reports/linkml_translation/dandi/summary.md" _blank
+
+    style Y fill:#eee8f7,stroke:#6a4b8a,stroke-width:2px
+    style P2L fill:#f7dfd3,stroke:#c0392b
+    style LK fill:#e3f0e3,stroke:#2e7d32
+	</pre></div>
+	<ul class="tight" style="font-size:0.6em;">
+	  <li>sources on branch <a href="https://github.com/dandi/dandi-schema/tree/linkml-conversion"><code>linkml-conversion</code></a>
+		(<a href="https://github.com/dandi/dandi-schema/pull/387">PR #387</a>: tooling), tracking <code>master</code>
+		+ a &ldquo;poor man's patch queue&rdquo; of branches (e.g. <code>remove-discriminated-unions</code>)</li>
+	  <li>outputs on branch <a href="https://github.com/dandi/dandi-schema/tree/linkml-auto-converted"><code>linkml-auto-converted</code></a>
+		(<a href="https://github.com/dandi/dandi-schema/pull/381">PR #381</a>: preview, <strong>never to be merged</strong>)</li>
+	  <li>fix: in Pydantic first, or pydantic2linkml, or the merge file, or <a href="#/upstream">upstream LinkML</a></li>
+	</ul>
+	<p style="font-size:0.55em;">
+	  driver: <a href="https://github.com/dandi/dandi-schema/blob/linkml-conversion/tools/linkml_conversion"><code>tools/linkml_conversion</code></a> &middot;
+	  output: <a href="https://github.com/dandi/dandi-schema/blob/linkml-auto-converted/dandischema/models.yaml"><code>models.yaml</code></a>
+	</p>
+	<aside class="notes">
+	  The script merges the tooling branch and a "poor man's patch queue"
+	  of branches into linkml-auto-converted and regenerates everything,
+	  so the conversion always reflects the current Pydantic source.
+	</aside>
+  </section>
+
+  <section id="upstream">
+	<h3>Back to LinkML: what we reported and fixed upstream</h3>
+	<table class="gotchas" style="font-size:0.65em;">
+	  <tr><th></th><th>Merged PRs</th><th>Issues (selected)</th></tr>
+	  <tr><td><a href="https://centerforopenneuroscience.org/whoweare#isaac_to_">Isaac To</a><br/>
+		  <a href="https://github.com/search?q=org%3Alinkml+author%3Acandleindark&amp;type=issues">22 issues</a>,
+		  <a href="https://github.com/search?q=org%3Alinkml+author%3Acandleindark&amp;type=pullrequests">7 PRs</a></td>
+		<td><a href="https://github.com/linkml/linkml/pull/3537">linkml#3537</a> <code>gen-json-schema</code> emits <code>readOnly</code><br/>
+		  <a href="https://github.com/linkml/linkml/pull/2363">linkml#2363</a> validation results carry the originating error<br/>
+		  <a href="https://github.com/linkml/linkml/pull/2323">linkml#2323</a>, <a href="https://github.com/linkml/linkml-runtime/pull/340">runtime#340</a> module-level loggers<br/>
+		  <a href="https://github.com/linkml/linkml-runtime/pull/338">runtime#338</a>, <a href="https://github.com/linkml/linkml-runtime/pull/341">runtime#341</a> <code>SchemaBuilder</code> fixes</td>
+		<td><a href="https://github.com/linkml/linkml/issues/3604">#3604</a> JSON Schema draft 2020-12<br/>
+		  <a href="https://github.com/linkml/linkml/issues/3719">#3719</a> <code>value_presence: ABSENT</code> in rules<br/>
+		  <a href="https://github.com/linkml/linkml/issues/3377">#3377</a> slot <code>title</code> not emitted to JSON Schema<br/>
+		  <a href="https://github.com/linkml/linkml/issues/2155">#2155</a> nullability in generated Pydantic<br/>
+		  <a href="https://github.com/linkml/linkml/issues/2215">#2215</a> no validation of <code>uri</code> range<br/>
+		  <a href="https://github.com/linkml/linkml/issues/2104">#2104</a> <code>exact_cardinality</code>,
+		  <a href="https://github.com/linkml/linkml/issues/2206">#2206</a> <code>equals_string_in</code> without effect<br/>
+		  <a href="https://github.com/linkml/linkml/issues/3439">#3439</a>&ndash;<a href="https://github.com/linkml/linkml/issues/3442">#3442</a> JSON vs YAML loader asymmetries</td></tr>
+	  <tr><td><a href="https://centerforopenneuroscience.org/whoweare#john_lee_">John Lee</a><br/>
+		  <a href="https://github.com/search?q=org%3Alinkml+author%3Aleej3&amp;type=issues">2 issues</a>,
+		  <a href="https://github.com/search?q=org%3Alinkml+author%3Aleej3&amp;type=pullrequests">4 PRs</a></td>
+		<td><a href="https://github.com/linkml/linkml/pull/3839">linkml#3839</a> uncompactable URI type designators<br/>
+		  <a href="https://github.com/linkml/linkml/pull/3843">linkml#3843</a> <code>gen-json-schema</code>: URI form of <code>uriorcurie</code></td>
+		<td><a href="https://github.com/linkml/linkml/issues/3836">#3836</a> <code>uriorcurie</code> type designator round-trip
+		  <br/><small>(mostly from ORINOCO-Lite work)</small></td></tr>
+	</table>
+	<p style="font-size:0.5em;">as of 2026-12-02; the counts link to live searches</p>
+  </section>
+</section>
+
+<section>
+  <section>
+	<h3>The loop: identify, make Pydantic LinkML-friendlier first, circle back</h3>
 	<ol class="tight" style="font-size:0.72em;">
 	  <li>Regenerate; group the <code>notes:</code> into kinds &rarr; <strong>one sub-issue per kind</strong></li>
 	  <li class="fragment">Can the <strong>Pydantic model</strong> say it in a LinkML-friendly way, <em>without</em> changing what validates?
-		&rarr; fix it in <code>master</code> (e.g. <a href="https://github.com/dandi/dandi-schema/pull/437">#437</a>, <a href="https://github.com/dandi/dandi-schema/pull/419">#419</a>)</li>
+		&rarr; change it in <code>master</code> (e.g. <a href="https://github.com/dandi/dandi-schema/pull/437">#437</a>, <a href="https://github.com/dandi/dandi-schema/pull/419">#419</a>)</li>
 	  <li class="fragment">Else teach <strong>pydantic2linkml</strong>
 		(e.g. <a href="https://github.com/dandi/pydantic2linkml/pull/66">p2l#66</a>, <a href="https://github.com/dandi/pydantic2linkml/pull/71">p2l#71</a>)
 		or carry it in <strong><code>models_merge.yaml</code></strong></li>
@@ -463,14 +697,17 @@ classes:
 	<h3>Gotcha #2: Pydantic/pydantic-core semantics with no LinkML equivalent</h3>
 	<table class="gotchas">
 	  <tr><th>Pydantic</th><th>LinkML</th><th>Resolution</th></tr>
-	  <tr><td><code>max_length=150</code> on <code>str</code></td><td>no direct support</td>
-		<td>folded into <code>pattern</code>; note dropped (<a href="https://github.com/dandi/dandi-schema/issues/395">#395</a>)</td></tr>
+	  <tr><td><code>max_length=150</code> on <code>str</code></td><td>no direct support
+		(<a href="https://github.com/linkml/linkml/issues/4155">linkml#4155</a>, open)</td>
+		<td>separate length <code>pattern</code> under <code>all_of</code>
+		(<a href="https://github.com/dandi/pydantic2linkml/pull/63">p2l#63</a>, <a href="https://github.com/dandi/dandi-schema/issues/395">#395</a>);
+		<code>gen-pydantic</code> does not enforce it</td></tr>
 	  <tr><td><code>datetime</code> microseconds &ldquo;truncate&rdquo;</td><td>no equivalent</td>
 		<td>accepted (<a href="https://github.com/dandi/dandi-schema/issues/393">#393</a>)</td></tr>
 	  <tr><td><code>float</code> allowing &plusmn;inf / NaN</td><td>not supported</td>
 		<td>accepted (<a href="https://github.com/dandi/dandi-schema/issues/418">#418</a>)</td></tr>
 	  <tr><td><code>AnyHttpUrl</code> wrap validator</td><td><code>range: uri</code></td>
-		<td>likely good enough (<a href="https://github.com/dandi/dandi-schema/issues/390">#390</a>)</td></tr>
+		<td>open: to test in both generators (<a href="https://github.com/dandi/dandi-schema/issues/390">#390</a>)</td></tr>
 	  <tr><td>per-field <code>title</code> overrides (used by the Meditor)</td><td><code>title</code> on slot / slot_usage</td>
 		<td>translated (<a href="https://github.com/dandi/dandi-schema/issues/394">#394</a>)</td></tr>
 	  <tr><td>discriminated unions</td><td>no construct</td>
@@ -488,6 +725,9 @@ classes:
 		<code>gen-json-schema</code> emits <code>if</code>/<code>then</code> and <strong>rejects</strong>;
 		<code>gen-pydantic</code> keeps them as inert <code>linkml_meta</code> and <strong>accepts</strong>
 		&rarr; custom template, upstream fix, or hand-written validators</li>
+	  <li class="fragment">Same for <code>all_of</code> slot expressions: the <code>max_length</code> pattern (above) is an
+		<code>allOf</code> in JSON Schema, but only <code>linkml_meta</code> in <code>gen-pydantic</code> output;
+		and its Python-only regex syntax (<code>{,150}</code>, <code>\Z</code>) does not compile in the Meditor's Ajv (<code>/u</code> regexps)</li>
 	  <li class="fragment">Checks reaching into nested objects or dict keys
 		(<code>assetsSummary.numberOfBytes</code>, <code>digest["dandi:sha2-256"]</code>) are not cleanly expressible as <code>rules</code></li>
 	  <li class="fragment"><code>gen-json-schema</code> hard-codes draft <strong>2019-09</strong>; Pydantic and the frontend (Ajv) use <strong>2020-12</strong>
@@ -506,7 +746,7 @@ classes:
 	<ul class="tight" style="font-size:0.75em;">
 	  <li>&#10004; Automated, regenerable Pydantic &rarr; LinkML &rarr; {Pydantic, JSON Schema} pipeline</li>
 	  <li>&#10004; Most conversion-note classes resolved, mostly by cleaning the Pydantic models first</li>
-	  <li>&#9711; Meditor rendering the LinkML-derived JSON Schema (<a href="https://github.com/dandi/dandi-schema/issues/403">#403</a>, in progress)</li>
+	  <li>&#9711; Meditor rendering the LinkML-derived JSON Schema (<a href="https://github.com/dandi/dandi-schema/issues/403">#403</a>, open)</li>
 	  <li>&#9711; Archive backend round-tripping through the generated Pydantic without losing metadata (<a href="https://github.com/dandi/dandi-schema/issues/404">#404</a>)</li>
 	  <li>&#9711; Custom validators &rarr; <code>rules</code> that both generators honor (<a href="https://github.com/dandi/dandi-schema/issues/391">#391</a>)</li>
 	  <li>&#9711; <strong>The flip</strong>: <code>models.yaml</code> is the source of truth</li>
@@ -514,40 +754,7 @@ classes:
 		&ldquo;unfinished&rdquo; drafts without cheating Pydantic (<a href="https://github.com/dandi/dandi-schema/issues/205">#205</a>)</li>
 	</ul>
 	<p class="fragment" style="font-size:0.7em;"><strong>Take home:</strong> treat the migration as a <em>regenerable</em> conversion;
-	  let the converter's <code>notes</code> drive the issue tracker; fix the source model first; pin the LinkML behavior you rely on with tests.</p>
-  </section>
-</section>
-
-<!-- ===================================================================== -->
-<!-- ORINOCO (con/cierge#55)                                               -->
-<!-- ===================================================================== -->
-
-<section>
-  <section>
-	<div class="faces" style="--face-size:56px" data-people="michael-hanke john-lee isaac-to">
-	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#michael_hanke_" target="_blank" title="Michael Hanke — University of Magdeburg, Germany"><img data-src="pics/con-whoweare/michael-hanke.jpg" alt="Michael Hanke"/></a>
-	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#john_lee_" target="_blank" title="John Lee — Research Software Engineer"><img data-src="pics/con-whoweare/john-lee.jpg" alt="John Lee"/></a>
-	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#isaac_to_" target="_blank" title="Isaac To — Software Developer"><img data-src="pics/con-whoweare/isaac-to.jpg" alt="Isaac To"/></a>
-	</div>
-	<h3>Also LinkML at CON: <a href="https://hub.psychoinformatics.de/orinoco/">ORINOCO</a> &amp; <a href="https://github.com/ORINOCO-Lite">ORINOCO-Lite</a></h3>
-	<div style="display:flex;gap:0.5em;align-items:center;">
-	  <div style="flex:1.1;">
-		<a href="https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse/orinoco-lite_poster.html"><img data-src="2026-usrse/orinoco-lite/assets/orinoco-lite-components-poster.svg" style="width:100%;margin:0;"/></a>
-	  </div>
-	  <div style="flex:1;font-size:0.6em;text-align:left;">
-		<ul class="tight">
-		  <li><a href="https://concepts.datalad.org/">concepts.datalad.org</a>: LinkML schemas for people, projects, grants, publications, ...
-			(Psychoinformatics, FZ J&uuml;lich)</li>
-		  <li>ORINOCO: schema-driven forms (<a href="https://github.com/psychoinformatics-de/shacl-vue">shacl-vue</a>), validation, curation
-			(<a href="https://datasets.datalad.org/repronim/ReproTube/DataLad/web/#/video/oF98hdaph1k?tab=local&wide=1&t=644&q=model&filter=1">distribits 2025 talk</a>)</li>
-		  <li>ORINOCO-Lite: the same schemas and tools, but records are YAML in git, reviewed via PRs, built by GitHub Actions</li>
-		  <li>Renders <a href="https://centerforopenneuroscience.org/">centerforopenneuroscience.org</a>
-			&mdash; and the people grids in our talks&rsquo; acknowledgements</li>
-		</ul>
-	  </div>
-	</div>
-	<p style="font-size:0.5em;"><a href="https://centerforopenneuroscience.org/whoweare#john_lee_">J. Lee</a>, <a href="https://centerforopenneuroscience.org/whoweare#isaac_to_">I. To</a>, <a href="https://centerforopenneuroscience.org/whoweare#yaroslav_o_halchenko_">Y. O. Halchenko</a>,
-	  <a href="https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse/orinoco-lite_poster.html">US-RSE 2026 poster</a></p>
+	  let the converter's <code>notes</code> drive the issue tracker; make the source model LinkML-friendly first; pin the LinkML behavior you rely on with tests.</p>
   </section>
 </section>
 
@@ -588,7 +795,6 @@ classes:
 	  migration: <a href="https://github.com/dandi/dandi-schema/issues/382">#382</a>,
 	  tooling: <a href="https://github.com/dandi/dandi-schema/pull/387">#387</a></li>
 	<li><a href="https://github.com/dandi/pydantic2linkml">github.com/dandi/pydantic2linkml</a></li>
-	<li><a href="https://github.com/ORINOCO-Lite">github.com/ORINOCO-Lite</a></li>
   </ul>
   <img style="width:220px;margin:0.3em" data-src="pics/2026-linkml-dandi-schema-qrcode.png"/>
   <br/>
