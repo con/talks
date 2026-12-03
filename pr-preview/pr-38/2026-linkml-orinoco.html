@@ -37,9 +37,6 @@
     .reveal .reuse-diagram .consumers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
     .reveal .reuse-diagram .consumers a { padding: 0.28em; border: 1px solid #cfc6b8; }
     .reveal .ack-grid { display: block; margin: 0.25em auto 0; width: 100%; height: 665px; object-fit: contain; }
-    .reveal .evidence { grid-template-columns: 0.75fr 1.25fr; }
-    .reveal .evidence pre { width: 100%; margin: 0; font-size: 0.49em; }
-    .reveal .evidence pre code { box-sizing: border-box; max-height: none; padding: 0.8em; }
     .reveal figcaption, .reveal .sources { font-size: 0.53em; margin: 0.65em 0 0; }
     .reveal .lede { font-size: 0.85em; }
     .reveal .title-meta { font-size: 0.67em; }
@@ -235,29 +232,15 @@ slots:
 </section>
 
 <section>
-  <h3>How Claude Code helped populate the records</h3>
-  <p class="lede">Four collaborators and two projects added in one reviewed PR</p>
-  <div class="split evidence">
-    <div>
-      <p class="lede">Annotation Garden was active by November 24, 2025</p>
-      <p class="sources">Earliest commit found in the initiative’s own repositories</p>
-    </div>
-    <figure>
-      <pre><code class="language-yaml">assertions:
-  - path: /started/at_time
-    value: "2025-11-24"
-    bound: upper
-    kind: upstream-git
-    source: >-
-      https://github.com/Annotation-Garden/management
-    locator: c456203155ca89659c138aaf6104c45e8430a4b7
-    confidence: approximate</code></pre>
-      <figcaption>Evidence file excerpt for the project’s start date</figcaption>
-    </figure>
-  </div>
-  <p class="sources"><a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">Curation PR</a> · <a href="https://github.com/ORINOCO-Lite/con-site-specific/blob/1d1e8aa/sources/curation-evidence/XYZProject/annotation-garden.yaml">Evidence file</a></p>
+  <h3>AI-assisted curation</h3>
+  <ul class="tight">
+    <li>The LinkML schema guides the agent on record types and fields.</li>
+    <li>The agent drafts additions or corrections as YAML changes.</li>
+    <li>GitHub Actions runs validation scripts on the pull request.</li>
+  </ul>
+  <p class="sources"><a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">Example pull request</a></p>
   <aside class="notes">
-    <p>5:55–6:45. Yarik used Claude Code extensively to populate the records. This PR shows the kind of work it helped with. For Annotation Garden, the evidence points to a specific commit and says what it supports. We know the initiative was active by that date. The reviewer can follow the source and judge whether the claim is justified. The same approach could track a spreadsheet import by recording the workbook revision, row key and field for a proposed value, then reviewing the YAML diff in Git.</p>
+    <p>5:55–6:45. Yarik used Claude Code to help populate the collection. The schema gives the agent a model to work within. It can draft a new record or update an existing one, and the resulting YAML changes go through the same review process as other edits. GitHub Actions runs the project’s validation scripts, so reviewers can see whether the proposal follows the schema and curation rules before they decide what to accept.</p>
   </aside>
 </section>
 
