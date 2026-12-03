@@ -28,10 +28,18 @@
     .reveal .schema-comparison figcaption { font-size: 0.64em; }
     .reveal figure { margin: 0; }
     .reveal .figure img { display: block; width: 100%; height: 525px; object-fit: contain; margin: auto; }
-    .reveal .deployment { grid-template-columns: 1.35fr 1fr; }
     .reveal .stack-diagram img { height: 430px; }
-    .reveal .website-preview { grid-template-columns: 1.25fr 1fr; }
-    .reveal .website-preview img { height: 590px; }
+    .reveal .website-preview img { height: 565px; }
+    .reveal .visual-sequence { display: grid; }
+    .reveal .visual-sequence > figure { grid-area: 1 / 1; }
+    .reveal .reuse-diagram { font-size: 0.61em; }
+    .reveal .reuse-diagram p { margin: 0.2em 0; }
+    .reveal .reuse-diagram .consumers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
+    .reveal .reuse-diagram .consumers a { padding: 0.28em; border: 1px solid #cfc6b8; }
+    .reveal .ack-grid { display: block; margin: 0.25em auto 0; width: 100%; height: 665px; object-fit: contain; }
+    .reveal .evidence { grid-template-columns: 0.75fr 1.25fr; }
+    .reveal .evidence pre { width: 100%; margin: 0; font-size: 0.49em; }
+    .reveal .evidence pre code { box-sizing: border-box; max-height: none; padding: 0.8em; }
     .reveal figcaption, .reveal .sources { font-size: 0.53em; margin: 0.65em 0 0; }
     .reveal .lede { font-size: 0.85em; }
     .reveal .title-meta { font-size: 0.67em; }
@@ -169,77 +177,147 @@ slots:
 <section>
   <h3 style="margin-bottom:0.2em">ORINOCO</h3>
   <p class="lede">Organized Research Information: Ontology-mapping, Curation, Orchestration</p>
-  <div class="split deployment">
+  <div class="split">
     <figure class="figure stack-diagram">
       <a href="2026-usrse/orinoco-lite_poster.html">
-        <img data-src="2026-usrse/orinoco-lite/assets/orinoco-selfhost-components-poster.svg" alt="ORINOCO services connect metadata editing, the collection and website output">
+        <img data-src="2026-usrse/orinoco-lite/assets/orinoco-selfhost-components-poster.svg" alt="ORINOCO links metadata editing and publication around the group’s Forgejo Hub">
       </a>
       <figcaption>Artwork by Stephan Heunis · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
     </figure>
-    <ul class="tight">
-      <li>Enter or import research metadata</li>
-      <li>Curate records in a shared collection</li>
-      <li>Use the records for websites and reports</li>
-    </ul>
+    <div class="visual-sequence">
+      <figure class="figure stack-diagram fragment fade-out" data-fragment-index="0">
+        <a href="https://pool.psychoinformatics.de/ui/?sh%3ANodeShape=dlthings%3AThing&amp;pid=xyzrins%3Aprojects%2Forinoco&amp;edit=true">
+          <img data-src="pics/2026-linkml-orinoco/psychoinformatics-shacl-vue-20261202.png" alt="The Psychoinformatics group’s SHACL Vue editor with the ORINOCO project record open">
+        </a>
+        <figcaption>SHACL Vue · editing the ORINOCO project</figcaption>
+      </figure>
+      <figure class="figure stack-diagram fragment" data-fragment-index="0">
+        <a href="https://pool.psychoinformatics.de/api/docs">
+          <img data-src="pics/2026-linkml-orinoco/psychoinformatics-api-20261202.png" alt="The live Dump Things Swagger interface showing endpoints for reading records by identifier or class">
+        </a>
+        <figcaption>Dump Things API · generated from LinkML</figcaption>
+      </figure>
+    </div>
   </div>
-  <p class="sources"><a href="https://www.psychoinformatics.de/projects/orinoco/">ORINOCO project</a> · <a href="https://github.com/psychoinformatics-de/shacl-vue">SHACL Vue</a> · <a href="https://pypi.org/project/dump-things-service/">Dump Things</a> · <a href="https://www.trr379.de/news/2025-dfg-survey/">TRR 379 survey</a></p>
+  <p class="sources"><a href="https://www.psychoinformatics.de/projects/orinoco/">ORINOCO project</a> · <a href="https://hub.psychoinformatics.de/">Psychoinformatics Forgejo-Aneksajo Hub</a> · <a href="https://www.youtube.com/watch?v=6B02yS7doKc">Stephan’s July presentation</a></p>
   <aside class="notes">
-    <p>4:05–4:50. ORINOCO is the Psychoinformatics group’s self-hosted system for collecting, curating and reusing research metadata. Start at the left of the diagram. LinkML supplies the data model. SHACL Vue is the browser editor. It reads SHACL shapes and turns them into forms for the records. People can edit through that form and software can submit records through the Dump Things API. That service validates, stores and retrieves records. The companion dump-things specification also defines how to store the collection as version-controllable files. The group website queries the curated collection. TRR 379 uses the same kind of infrastructure for its personnel survey.</p>
+    <p>4:05–4:50. The Psychoinformatics group keeps research artifacts such as code and datasets on its Forgejo-Aneksajo Hub. ORINOCO gives the group a way to manage and publish information about those artifacts and the people and projects behind them. On the right is SHACL Vue, editing ORINOCO’s project record. It builds the editing form from SHACL shapes. Advance to Swagger to show the API for reading records by ID or class. Dump Things uses the LinkML model to generate the API and validate submissions. The service stores submissions and supports curation. Websites and reports draw on the curated collection.</p>
   </aside>
 </section>
 
 <section>
   <h3>ORINOCO-Lite</h3>
-  <div class="split deployment">
-    <figure class="figure stack-diagram">
-      <a href="2026-usrse/orinoco-lite_poster.html">
-        <img data-src="2026-usrse/orinoco-lite/assets/orinoco-lite-components-poster.svg" alt="ORINOCO-Lite uses GitHub repositories, pull requests and CI to curate and publish records">
+  <p class="lede">A GitHub App turns an editor submission into a pull request.</p>
+  <div class="split website-preview">
+    <div class="visual-sequence">
+      <figure class="figure fragment fade-out" data-fragment-index="0">
+        <a href="https://dev.centerforopenneuroscience.org/edit/?sh%3ANodeShape=dlthings%3AThing&amp;pid=xyzrins%3A.&amp;edit=true">
+          <img data-src="pics/2026-linkml-orinoco/con-shacl-vue-20261202.png" alt="SHACL Vue editing form for the Center for Open Neuroscience project record">
+        </a>
+        <figcaption>Edit the CON project in SHACL Vue</figcaption>
+      </figure>
+      <figure class="figure fragment" data-fragment-index="0">
+        <img data-src="pics/2026-linkml-orinoco/con-shacl-submit-20261202.png" alt="Record submission dialog with Propose via GitHub and the CON project queued for review">
+        <figcaption>Choose “Propose via GitHub”</figcaption>
+      </figure>
+    </div>
+    <figure class="figure fragment" data-fragment-index="1">
+      <a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/18/files">
+        <img data-src="pics/2026-linkml-orinoco/con-shacl-proposal-20261202.png" alt="GitHub Files changed view for the editor-generated pull request, showing two objective records and the CON project record">
       </a>
-      <figcaption>Adapted from Stephan Heunis’s artwork · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      <figcaption>Review the proposed YAML in a pull request</figcaption>
     </figure>
-    <ul class="tight">
-      <li>Same schema and browser editor</li>
-      <li>YAML records in Git</li>
-      <li>Pull requests for review</li>
-    </ul>
   </div>
-  <p class="sources"><a href="https://github.com/con/dev-centerforopenneuroscience.org/pull/24">Editor-generated proposal</a> · <a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">Agent-assisted proposal</a> · <a href="https://github.com/ORINOCO-Lite">ORINOCO-Lite</a></p>
+  <p class="sources"><a href="https://github.com/con/dev-centerforopenneuroscience.org/pull/24">Website checks for this proposal</a> · <a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">Agent-assisted proposal</a> · <a href="https://github.com/ORINOCO-Lite">ORINOCO-Lite</a></p>
   <aside class="notes">
-    <p>4:50–6:05. ORINOCO-Lite is a GitHub-based deployment variation. It keeps the LinkML model and browser editor, and puts the accepted YAML records in Git. A GitHub App handles submissions from the editor. In the editor example, the new objectives and project links become a metadata pull request. A companion site pull request lets CI validate the combined records and check the build. Maintainers review the change, and GitHub Actions builds the site from accepted records. A lab can also work directly in Git, as in Yarik’s agent-assisted additions. For repeatable imports, a source adapter maps an external source to proposed changes that people can review.</p>
+    <p>4:50–5:55. Lite keeps the LinkML model and editor, and stores the YAML records in Git. This is the CON project form. Advance to the submission dialog, where the editor offers “Propose via GitHub.” Advance again to see an existing PR from that workflow. It added two objectives and linked them from the project record. A second PR pointed the website at the proposed metadata revision so CI could validate the collection and test the build. A maintainer decides what to merge. An agent can also propose YAML changes directly.</p>
   </aside>
 </section>
 
 <section>
-  <h3>Using the records for CON’s website</h3>
+  <h3>How Claude Code helped populate the records</h3>
+  <p class="lede">Four collaborators and two projects added in one reviewed PR</p>
+  <div class="split evidence">
+    <div>
+      <p class="lede">Annotation Garden was active by November 24, 2025</p>
+      <p class="sources">Earliest commit found in the initiative’s own repositories</p>
+    </div>
+    <figure>
+      <pre><code class="language-yaml">assertions:
+  - path: /started/at_time
+    value: "2025-11-24"
+    bound: upper
+    kind: upstream-git
+    source: >-
+      https://github.com/Annotation-Garden/management
+    locator: c456203155ca89659c138aaf6104c45e8430a4b7
+    confidence: approximate</code></pre>
+      <figcaption>Evidence file excerpt for the project’s start date</figcaption>
+    </figure>
+  </div>
+  <p class="sources"><a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">Curation PR</a> · <a href="https://github.com/ORINOCO-Lite/con-site-specific/blob/1d1e8aa/sources/curation-evidence/XYZProject/annotation-garden.yaml">Evidence file</a></p>
+  <aside class="notes">
+    <p>5:55–6:45. Yarik used Claude Code extensively to populate the records. This PR shows the kind of work it helped with. For Annotation Garden, the evidence points to a specific commit and says what it supports. We know the initiative was active by that date. The reviewer can follow the source and judge whether the claim is justified. The same approach could track a spreadsheet import by recording the workbook revision, row key and field for a proposed value, then reviewing the YAML diff in Git.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>Making use of our metadata</h3>
   <div class="split website-preview">
     <figure class="figure">
-      <a href="https://centerforopenneuroscience.org/">
-        <img data-src="pics/2026-linkml-orinoco/con-main-home-20261202.png" alt="CON homepage with the center’s logo, site navigation, and principles">
+      <a href="https://centerforopenneuroscience.org/whoweare/#john_lee_">
+        <img data-src="pics/2026-linkml-orinoco/con-person-20261202.png" alt="John Lee’s profile on the production CON website">
       </a>
-      <figcaption>CON homepage</figcaption>
+      <figcaption>Person · John Lee</figcaption>
     </figure>
     <figure class="figure">
-      <a href="https://centerforopenneuroscience.org/explore/">
-        <img data-src="pics/2026-linkml-orinoco/con-main-explore-20261202.png" alt="CON graph explorer showing relationships in the research metadata collection">
+      <a href="https://centerforopenneuroscience.org/projects/#datalad_">
+        <img data-src="pics/2026-linkml-orinoco/con-project-20261202.png" alt="DataLad entry on the production CON Projects page">
       </a>
-      <figcaption>Explore</figcaption>
+      <figcaption>Project · DataLad</figcaption>
     </figure>
   </div>
   <aside class="notes">
-    <p>6:05–7:10. This is our production website. The homepage is on the left. The metadata records supply the people and projects pages and the Explore view on the right. Explore lets you follow links among people, projects and research outputs, and it can show the Psychoinformatics collection alongside ours. We’d like to explore linking records across ReproNim where groups identify the same people or projects.</p>
+    <p>6:45–7:10. Both of these are from our production website. My profile links to projects and publications. The DataLad entry brings together its software components, contributors and publications. The site builds those views using the links in the underlying metadata.</p>
   </aside>
 </section>
 
 <section>
-  <h3>What worked at CON</h3>
-  <ul class="tight">
-    <li><strong>Reuse in the existing site.</strong> The <a href="https://centerforopenneuroscience.org/">main CON website</a> draws its people and projects pages from the same records.</li>
-    <li><strong>The same tools in a different deployment.</strong> In ORINOCO-Lite we reused the model and editor and brought validation and review into GitHub.</li>
-    <li><strong>Room to link across groups.</strong> We’d like to explore linking records across ReproNim.</li>
-  </ul>
-  <p class="sources"><a href="https://github.com/con/centerforopenneuroscience.org/pull/95">Main website’s use of the records</a> · <a href="https://github.com/ORINOCO-Lite/orinoco-lite-template">ORINOCO-Lite template</a></p>
+  <h3>Exploring connections across groups</h3>
+  <div class="split">
+    <figure class="figure">
+      <a href="https://centerforopenneuroscience.org/explore/">
+        <img data-src="pics/2026-linkml-orinoco/con-main-explore-20261202.png" alt="Explore view of the CON metadata graph">
+      </a>
+      <figcaption>CON</figcaption>
+    </figure>
+    <figure class="figure fragment">
+      <a href="https://centerforopenneuroscience.org/explore/#sources=con,psyinf&amp;shared=1">
+        <img data-src="pics/2026-linkml-orinoco/con-shared-explore-20261202.png" alt="Explore with both groups selected and the only what they share filter switched on">
+      </a>
+      <figcaption>Shared by CON and Psychoinformatics</figcaption>
+    </figure>
+  </div>
   <aside class="notes">
-    <p>7:10–8:15. There are two ways we’ve used this at CON. We’re trying a GitHub deployment that adapts the upstream model and tools. Our existing website also uses the records for its people and projects pages. That’s already valuable for us, independent of which deployment we maintain long term. As the records improve, we can also explore how to link them with records from other groups.</p>
+    <p>7:10–7:40. Explore gives another way to follow the links in our records. First show the CON graph. Advance to reveal the second view, with both groups selected and “only what they share” switched on. You can see records for DataLad, publications and people such as Michael Hanke that the site identifies across both collections. We’d like to explore doing this across ReproNim.</p>
+  </aside>
+</section>
+
+<section>
+  <h3>One record store, three outputs</h3>
+  <div class="reuse-diagram">
+    <p><a href="https://github.com/ORINOCO-Lite/con-site-specific"><code>con-site-specific</code></a></p>
+    <p>↓ Each repository pins a revision as a Git submodule</p>
+    <div class="consumers">
+      <a href="https://github.com/con/centerforopenneuroscience.org">Production CON site</a>
+      <a href="https://github.com/con/dev-centerforopenneuroscience.org">ORINOCO-Lite site</a>
+      <a href="https://github.com/con/talks">CON talks</a>
+    </div>
+  </div>
+  <img class="ack-grid" data-src="pics/2026-linkml-orinoco/con-usrse-acknowledgements.png" alt="Acknowledgements grid rendered from CON records in Yaroslav Halchenko’s US-RSE talk">
+  <p class="sources">Acknowledgements from <a href="https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse-con-talk.html">Yarik’s US-RSE talk</a> · <a href="https://github.com/con/talks/blob/master/tools/mk_ack_eras.py">Generator</a></p>
+  <aside class="notes">
+    <p>7:40–8:20. Our production site, the Lite deployment and the talks repository all use the same con-site-specific repository as a Git submodule. Each build pins the revision it uses. This is Yarik’s acknowledgements slide from US-RSE. A script reads the records to build the groups and choose their members. The value of having these records already shows up in several places we use.</p>
   </aside>
 </section>
 
@@ -254,7 +332,7 @@ slots:
   <p class="sources"><a href="https://github.com/ORINOCO-Lite/orinoco-lite-dev/blob/main/docs/agents/contract/source-adapters.md">Source adapters and provenance overlays</a> · <a href="https://github.com/monarch-initiative/mechmaker">Related work: MechMaker</a></p>
   <p class="sources">Thanks to Michael Hanke, Stephan Heunis and the Psychoinformatics group, Isaac To, Yaroslav Halchenko, and the LinkML community.</p>
   <aside class="notes">
-    <p>8:15–9:35. A change that adds a project and its people can span several YAML files. That makes it harder to see the change as a whole. We also found that machine annotations overwhelmed the facts we wanted a person to review. The source-adapter design puts them in companion files and joins them back for validation and the RDF view. Upstream is moving quickly, so we are still learning how much work it takes to keep the GitHub adaptation small. I’d like feedback from people trying similar workflows, especially on how they balance file granularity, provenance and review.</p>
+    <p>8:20–9:35. A change that adds a project and its people can span several YAML files. That makes it harder to see the change as a whole. We also found that machine annotations overwhelmed the facts we wanted a person to review. The source-adapter design puts them in companion files and joins them back for validation and the RDF view. Upstream is moving quickly, so we are still learning how much work it takes to keep the GitHub adaptation small. I’d like feedback from people trying similar workflows, especially on how they balance file granularity, provenance and review.</p>
   </aside>
 </section>
 
