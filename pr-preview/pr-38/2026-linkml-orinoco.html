@@ -36,7 +36,8 @@
     .reveal .reuse-diagram p { margin: 0.2em 0; }
     .reveal .reuse-diagram .consumers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
     .reveal .reuse-diagram .consumers a { padding: 0.28em; border: 1px solid #cfc6b8; }
-    .reveal .ack-grid { display: block; margin: 0.25em auto 0; width: 100%; height: 665px; object-fit: contain; }
+    .reveal .ack-frame { height: 660px; display:flex; justify-content:center; }
+    .reveal .ack-frame iframe { flex:none; width:1400px; height:955px; max-width:none; max-height:none; border:0; transform:scale(.69); transform-origin:top center; }
     .reveal figcaption, .reveal .sources { font-size: 0.53em; margin: 0.65em 0 0; }
     .reveal .lede { font-size: 0.85em; }
     .reveal .title-meta { font-size: 0.67em; }
@@ -77,8 +78,9 @@
   <a href="https://con.github.io/talks/pr-preview/pr-38/2026-linkml-orinoco.html">
     <img data-src="pics/2026-linkml-orinoco-qrcode.svg" alt="QR code for the live slide preview" style="width:180px;margin:8px">
   </a>
+  <p class="sources"><a href="https://con.github.io/talks/pr-preview/pr-38/2026-linkml-orinoco.html">con.github.io/talks/pr-preview/pr-38/2026-linkml-orinoco.html</a></p>
   <aside class="notes">
-    <p>0:00–0:45. Hi everyone. I’m John Lee. I work at the Center for Open Neuroscience at Dartmouth, led by Yaroslav Halchenko. We build tools and infrastructure for open neuroscience. Today I’d like to talk about how we’re using a LinkML model to manage our group’s own research information. I’ll describe what we adopted from ORINOCO, what we changed for GitHub, and what we’ve learned from using the records for our site.</p>
+    <p>0:00–0:45. The QR code and the address below it open these slides. You can follow the links as we go. Hi everyone. I’m John Lee. I work at the Center for Open Neuroscience at Dartmouth, led by Yaroslav Halchenko. We build tools and infrastructure for open neuroscience. Today I’d like to talk about how we’re using a LinkML model to manage our group’s own research information. I’ll describe what we adopted from ORINOCO, what we changed for GitHub, and what we’ve learned from using the records for our site.</p>
   </aside>
 </section>
 
@@ -86,7 +88,7 @@
   <h3>Modeling lab metadata</h3>
   <div class="split">
     <ul class="tight">
-      <li>Stephan Heunis presented ORINOCO at the <a href="https://linkml.io/linkml/get-involved/Community-Meetings.html">July 2026 LinkML community meeting</a>.</li>
+      <li>Stephan Heunis presented ORINOCO at the <a href="https://linkml.io/linkml/get-involved/Community-Meetings.html">July 2026 LinkML community meeting</a> (<a href="https://zenodo.org/records/21444952">archived slides</a>).</li>
       <li>Michael Hanke’s <a href="https://www.psychoinformatics.de/projects/orinoco/">Psychoinformatics group</a> at Forschungszentrum Jülich developed ORINOCO.</li>
       <li>The schemas come from <a href="https://concepts.datalad.org/#acknowledgements">DataLad Concepts</a> (DFG <a href="https://gepris.dfg.de/project/546006540">TRR 379/Q02</a> and <a href="https://gepris.dfg.de/project/431549029">SFB 1451/INF</a>, and MKW-NRW KP22-106A).</li>
       <li>At CON we adopted the model for our own lab records (<a href="https://zenodo.org/records/22834596">ReproNim, NIH/NIBIB P41EB019936</a>).</li>
@@ -247,43 +249,28 @@ slots:
 
 <section>
   <h3>Making use of our metadata</h3>
-  <div class="split website-preview">
-    <figure class="figure">
-      <a href="https://centerforopenneuroscience.org/whoweare/#john_lee_">
-        <img data-src="pics/2026-linkml-orinoco/con-person-20261202.png" alt="John Lee’s profile on the production CON website">
-      </a>
-      <figcaption>Person · John Lee</figcaption>
-    </figure>
-    <figure class="figure">
-      <a href="https://centerforopenneuroscience.org/projects/#datalad_">
-        <img data-src="pics/2026-linkml-orinoco/con-project-20261202.png" alt="DataLad entry on the production CON Projects page">
-      </a>
-      <figcaption>Project · DataLad</figcaption>
-    </figure>
-  </div>
+  <figure class="figure">
+    <img data-src="pics/2026-linkml-orinoco/profile-project.gif" style="height:620px" alt="John Lee’s profile expands to show publications and projects. Following ORINOCO Lite opens its people and poster.">
+    <figcaption><a href="https://centerforopenneuroscience.org/whoweare/#john_lee_">John Lee</a> → <a href="https://centerforopenneuroscience.org/projects/#orinoco_lite_">ORINOCO Lite</a> → people and publications</figcaption>
+  </figure>
   <aside class="notes">
-    <p>6:45–7:10. Both of these are from our production website. My profile links to projects and publications. The DataLad entry brings together its software components, contributors and publications. The site builds those views using the links in the underlying metadata.</p>
+    <p>6:45–7:10. Open my profile and you can see my publications. Close that list, open my projects and follow ORINOCO Lite. From the project you can see who worked on it and find the poster. Each page gives you another way into the same records.</p>
   </aside>
 </section>
 
 <section>
   <h3>Exploring connections across groups</h3>
-  <div class="split">
-    <figure class="figure">
-      <a href="https://centerforopenneuroscience.org/explore/">
-        <img data-src="pics/2026-linkml-orinoco/con-main-explore-20261202.png" alt="Explore view of the CON metadata graph">
-      </a>
-      <figcaption>CON</figcaption>
-    </figure>
-    <figure class="figure fragment">
-      <a href="https://centerforopenneuroscience.org/explore/#sources=con,psyinf&amp;shared=1">
-        <img data-src="pics/2026-linkml-orinoco/con-shared-explore-20261202.png" alt="Explore with both groups selected and the only what they share filter switched on">
-      </a>
-      <figcaption>Shared by CON and Psychoinformatics</figcaption>
-    </figure>
-  </div>
+  <figure>
+    <video data-src="pics/2026-linkml-orinoco/con-explore-overlap.webm"
+           controls muted playsinline data-autoplay
+           aria-label="Explore demo showing CON, both groups, and their shared records"
+           style="display:block; width:min(100%, 1160px); max-height:760px; margin:0 auto">
+      <a href="https://centerforopenneuroscience.org/explore/#sources=con,psyinf&amp;shared=1">Open the shared graph in Explore</a>
+    </video>
+    <figcaption><a href="https://centerforopenneuroscience.org/explore/#sources=con,psyinf&amp;shared=1">Open the shared graph in Explore</a></figcaption>
+  </figure>
   <aside class="notes">
-    <p>7:10–7:40. Explore gives another way to follow the links in our records. First show the CON graph. Advance to reveal the second view, with both groups selected and “only what they share” switched on. You can see records for DataLad, publications and people such as Michael Hanke that the site identifies across both collections. We’d like to explore doing this across ReproNim.</p>
+    <p>7:10–7:40. The demo starts with the CON graph, then selects Michael Hanke’s Psychoinformatics group so both groups appear together. Selecting “only what they share” filters the combined view to records the site identifies in both collections. The video holds that view so you can point to people such as Michael and projects such as DataLad. We’d like to explore doing this across ReproNim.</p>
   </aside>
 </section>
 
@@ -298,9 +285,9 @@ slots:
       <a href="https://github.com/con/talks">CON talks</a>
     </div>
   </div>
-  <img class="ack-grid" data-src="pics/2026-linkml-orinoco/con-usrse-acknowledgements.png" alt="Acknowledgements grid generated from CON records">
+  <div class="ack-frame"><iframe data-src="2026-usrse-con-talk/ack-now.html" title="Acknowledgements with links to people, projects and funders"></iframe></div>
   <aside class="notes">
-    <p>7:40–8:20. Our production site, the Lite deployment and the talks repository all use the same con-site-specific repository as a Git submodule. Each build pins the revision it uses. The acknowledgements grid is another output. A script reads the records to build the groups and choose their members. The value of having these records already shows up in several places we use.</p>
+    <p>7:40–8:20. Our production site, the Lite deployment and the talks repository all use the same con-site-specific repository as a Git submodule. Each build pins the revision it uses. The acknowledgements grid is another output. A script reads the records to build the groups and choose their members. When someone asks for the links in chat, they’re already here. An AI drafting a slide can reuse the links we maintain in the records. Making the same grid by hand would mean looking them up again.</p>
   </aside>
 </section>
 
