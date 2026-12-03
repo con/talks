@@ -40,7 +40,8 @@
     .reveal figcaption, .reveal .sources { font-size: 0.53em; margin: 0.65em 0 0; }
     .reveal .lede { font-size: 0.85em; }
     .reveal .title-meta { font-size: 0.67em; }
-    .reveal .takeaway { color: #3c442e; font-weight: bold; font-size: 0.85em; }
+    .reveal .next-steps { align-items: start; margin-bottom: 0.9em; }
+    .reveal .next-steps h4 { font-size: 0.85em; margin-bottom: 0.6em; }
     .reveal .slide-number {
       right: 22px;
       bottom: 15px;
@@ -73,8 +74,8 @@
     <a href="https://linkml.io/linkml/get-involved/symposium-2026-schedule.html#session-4-linkml-ai-agentic-and-curation-workflows">Virtual LinkML Symposium 2026</a><br>
     LinkML × AI / agentic and curation workflows · December 3, 2026
   </p>
-  <a href="https://datasets.datalad.org/centerforopenneuroscience/talks/2026-linkml-orinoco.html">
-    <img data-src="pics/2026-linkml-orinoco-qrcode.svg" alt="QR code for the published deck" style="width:150px;margin:8px">
+  <a href="https://con.github.io/talks/pr-preview/pr-38/2026-linkml-orinoco.html">
+    <img data-src="pics/2026-linkml-orinoco-qrcode.svg" alt="QR code for the live slide preview" style="width:180px;margin:8px">
   </a>
   <aside class="notes">
     <p>0:00–0:45. Hi everyone. I’m John Lee. I work at the Center for Open Neuroscience at Dartmouth, led by Yaroslav Halchenko. We build tools and infrastructure for open neuroscience. Today I’d like to talk about how we’re using a LinkML model to manage our group’s own research information. I’ll describe what we adopted from ORINOCO, what we changed for GitHub, and what we’ve learned from using the records for our site.</p>
@@ -198,7 +199,7 @@ slots:
   </div>
   <p class="sources"><a href="https://www.psychoinformatics.de/projects/orinoco/">ORINOCO project</a> · <a href="https://hub.psychoinformatics.de/">Psychoinformatics Forgejo-Aneksajo Hub</a> · <a href="https://www.youtube.com/watch?v=6B02yS7doKc">Stephan’s July presentation</a></p>
   <aside class="notes">
-    <p>4:05–4:50. The Psychoinformatics group keeps research artifacts such as code and datasets on its Forgejo-Aneksajo Hub. ORINOCO gives the group a way to manage and publish information about those artifacts and the people and projects behind them. On the right is SHACL Vue, editing ORINOCO’s project record. It builds the editing form from SHACL shapes. Advance to Swagger to show the API for reading records by ID or class. Dump Things uses the LinkML model to generate the API and validate submissions. The service stores submissions and supports curation. Websites and reports draw on the curated collection.</p>
+    <p>4:05–4:50. The Psychoinformatics group keeps research artifacts such as code and datasets on its Forgejo-Aneksajo Hub. ORINOCO gives the group a way to manage and publish information about those artifacts and the people and projects behind them. On the right is SHACL Vue, editing ORINOCO’s project record. It builds the editing form from SHACL shapes. Advance to Swagger to show the API for reading records by ID or class. Dump Things uses the LinkML model to generate the API and validate submissions. Submissions go into a staging area for curation. Websites and reports draw on the curated collection.</p>
   </aside>
 </section>
 
@@ -227,7 +228,7 @@ slots:
   </div>
   <p class="sources"><a href="https://github.com/con/dev-centerforopenneuroscience.org/pull/24">Website checks for this proposal</a> · <a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">Agent-assisted proposal</a> · <a href="https://github.com/ORINOCO-Lite">ORINOCO-Lite</a></p>
   <aside class="notes">
-    <p>4:50–5:55. Lite keeps the LinkML model and editor, and stores the YAML records in Git. This is the CON project form. Advance to the submission dialog, where the editor offers “Propose via GitHub.” Advance again to see an existing PR from that workflow. It added two objectives and linked them from the project record. A second PR pointed the website at the proposed metadata revision so CI could validate the collection and test the build. A maintainer decides what to merge. An agent can also propose YAML changes directly.</p>
+    <p>4:50–5:55. Lite keeps the LinkML model and editor, and stores the YAML records in Git. The pull request is where we stage and review changes. This is the CON project form. Advance to the submission dialog, where the editor offers “Propose via GitHub.” Advance again to see an existing PR from that workflow. It added two objectives and linked them from the project record. A second PR pointed the website at the proposed metadata revision so CI could validate the collection and test the build. A maintainer decides what to merge. An agent can also propose YAML changes directly.</p>
   </aside>
 </section>
 
@@ -297,25 +298,37 @@ slots:
       <a href="https://github.com/con/talks">CON talks</a>
     </div>
   </div>
-  <img class="ack-grid" data-src="pics/2026-linkml-orinoco/con-usrse-acknowledgements.png" alt="Acknowledgements grid rendered from CON records in Yaroslav Halchenko’s US-RSE talk">
-  <p class="sources">Acknowledgements from <a href="https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse-con-talk.html">Yarik’s US-RSE talk</a> · <a href="https://github.com/con/talks/blob/master/tools/mk_ack_eras.py">Generator</a></p>
+  <img class="ack-grid" data-src="pics/2026-linkml-orinoco/con-usrse-acknowledgements.png" alt="Acknowledgements grid generated from CON records">
   <aside class="notes">
-    <p>7:40–8:20. Our production site, the Lite deployment and the talks repository all use the same con-site-specific repository as a Git submodule. Each build pins the revision it uses. This is Yarik’s acknowledgements slide from US-RSE. A script reads the records to build the groups and choose their members. The value of having these records already shows up in several places we use.</p>
+    <p>7:40–8:20. Our production site, the Lite deployment and the talks repository all use the same con-site-specific repository as a Git submodule. Each build pins the revision it uses. The acknowledgements grid is another output. A script reads the records to build the groups and choose their members. The value of having these records already shows up in several places we use.</p>
   </aside>
 </section>
 
 <section>
-  <h3>What still takes work</h3>
-  <ul class="tight">
-    <li><strong>File granularity.</strong> One YAML file per person, project or publication can spread a single proposed change across many files.</li>
-    <li><strong>Provenance in review.</strong> Machine-generated annotations were too verbose in record diffs. We moved them into companion files.</li>
-    <li><strong>Keeping Lite close to ORINOCO.</strong> A thin GitHub adaptation still has to keep up as the upstream project evolves.</li>
-  </ul>
-  <p class="takeaway">How are others handling file granularity and provenance when people review changes?</p>
-  <p class="sources"><a href="https://github.com/ORINOCO-Lite/orinoco-lite-dev/blob/main/docs/agents/contract/source-adapters.md">Source adapters and provenance overlays</a> · <a href="https://github.com/monarch-initiative/mechmaker">Related work: MechMaker</a></p>
-  <p class="sources">Thanks to Michael Hanke, Stephan Heunis and the Psychoinformatics group, Isaac To, Yaroslav Halchenko, and the LinkML community.</p>
+  <h3>What’s next</h3>
+  <div class="split next-steps">
+    <div>
+      <h4>Research metadata</h4>
+      <ul class="tight">
+        <li>Keep using the CON records and improving them as we go.</li>
+        <li>Guide agents with the schema to reduce manual cleanup.</li>
+        <li>Help other labs adopt the model so we can link our graphs.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>ORINOCO-Lite</h4>
+      <ul class="tight">
+        <li>See how far we can adapt the deployment while keeping it maintainable.</li>
+        <li>Improve how we store records in files and coordinate changes across repositories.</li>
+        <li>Keep provenance available and make proposed changes easy to review.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sources"><a href="https://github.com/ORINOCO-Lite/orinoco-lite-dev/blob/main/docs/agents/contract/source-adapters.md">Source adapters and provenance overlays</a> · <a href="https://github.com/monarch-initiative/mechmaker">MechMaker</a> · <a href="https://linkml.io/linkml-term-validator/plugin-reference/">LinkML term validator</a></p>
   <aside class="notes">
-    <p>8:20–9:35. A change that adds a project and its people can span several YAML files. That makes it harder to see the change as a whole. We also found that machine annotations overwhelmed the facts we wanted a person to review. The source-adapter design puts them in companion files and joins them back for validation and the RDF view. Upstream is moving quickly, so we are still learning how much work it takes to keep the GitHub adaptation small. I’d like feedback from people trying similar workflows, especially on how they balance file granularity, provenance and review.</p>
+    <p>8:20–9:35. We’ll keep using the CON records and improving them as we find gaps. I want agents to follow the schema more closely so adding records takes less manual cleanup. I’d also like to get more labs using the model so we can link our graphs where they describe the same people, projects or outputs.</p>
+    <p>For Lite, the question is how flexible we can make the deployment and still maintain it. One contribution can span several YAML files and require changes in both the metadata and website repositories. We’ve moved verbose machine provenance into companion files. We still need to make that evidence easy to find during review.</p>
+    <p>I’m interested in the overlap with MechMaker, and I’d like to try the LinkML term validator on controlled vocabulary terms agents propose.</p>
   </aside>
 </section>
 
