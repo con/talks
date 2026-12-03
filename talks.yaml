@@ -6,6 +6,7 @@
     at CON'
   path: 2026-usrse-con-talk.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse-con-talk.html
+  doi: 10.5281/zenodo.22783261
   venue: US-RSE'26, the Research Software Engineers Conference
   authors:
   - Yaroslav O. Halchenko
@@ -14,6 +15,8 @@
   - Isaac To
   - John Lee
   - Vadim Melnik
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2026-usrse-con-talk
 - date: '2026-10-19'
   kind: poster
@@ -21,23 +24,29 @@
   path: 2026-usrse/duct-poster.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse/duct-poster.html
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse/duct-poster.pdf
+  doi: 10.5281/zenodo.22833930
   venue: US-RSE'26, the Research Software Engineers Conference (poster session)
   authors:
   - Austin Macdonald
   - Cody Baker
   - John Lee
   - Yaroslav O. Halchenko
+  presenters:
+  - Austin Macdonald
   pid: xyzrins:publications/poster-2026-usrse-duct
 - date: '2026-10-19'
   kind: poster
   title: 'Beyond the Lab Website: Reusing Structured Research Metadata Across Lab Operations'
   path: 2026-usrse/orinoco-lite_poster.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse/orinoco-lite_poster.html
+  doi: 10.5281/zenodo.22834595
   venue: US-RSE'26, the Research Software Engineers Conference (poster session)
   authors:
   - John Lee
   - Isaac To
   - Yaroslav O. Halchenko
+  presenters:
+  - John Lee
   pid: xyzrins:publications/poster-2026-usrse-orinoco-lite
 - date: '2026-10-16'
   kind: talk
@@ -47,6 +56,8 @@
   venue: 'Neuroimaging, Reproducibility and LLMs: Early promises and future questions -- a
     ReproNim workshop, MIT Building 46, Cambridge MA'
   authors:
+  - Yaroslav O. Halchenko
+  presenters:
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2026-reproai-mit-stamped
 - date: '2026-10-09'
@@ -58,7 +69,24 @@
   authors:
   - Yaroslav O. Halchenko
   - Cody Baker
+  presenters:
+  - Yaroslav O. Halchenko
+  - Cody Baker
   pid: xyzrins:publications/talk-2026-dhmc-ieeg
+- date: 2026-10
+  kind: poster
+  title: 'STAMPED in Practice: Improving research skills through reproducible experiments'
+  path: 2026-usrse/stamped-ai-study/index.html
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse/stamped-ai-study/index.html
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-usrse/stamped-ai-study/exports/stamped-ai-poster.pdf
+  doi: 10.5281/zenodo.22833915
+  venue: US-RSE'26, the Research Software Engineers Conference (poster session) -- not presented
+  authors:
+  - John Lee
+  - Austin Macdonald
+  - Cody Baker
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/poster-2026-usrse-stamped-in-practice
 - date: '2026-06-02'
   kind: talk
   title: BIDS 2.0
@@ -66,6 +94,8 @@
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-nih-bids2.0.html
   venue: NIMH Data Science & Sharing Team, Lunch & Learn
   authors:
+  - Yaroslav O. Halchenko
+  presenters:
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2026-nih-bids2-0
 - date: 2026-06
@@ -76,14 +106,20 @@
   venue: BrainHack 2026, containers session
   authors:
   - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2026-brainhack-containers-mashup
 - date: '2026-03-11'
   kind: talk
   title: Guidelines for Reproducible Research (BBQS, 2026)
   path: 2026-bbqs-stamped.pdf
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-bbqs-stamped.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/8NTWKHer5Zo
   venue: BBQS (BRAIN Behavior Quantification and Synchronization) virtual workshop
   authors:
+  - Cody Baker
+  - Yaroslav O. Halchenko
+  presenters:
   - Cody Baker
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2026-bbqs-stamped
@@ -92,8 +128,11 @@
   title: 'ReproFlow & YODA: Structure your studies, observable and reproducible they become'
   path: 2026-repronim-YODA-BIDS-webinar.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-repronim-YODA-BIDS-webinar.html
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/1XbTbJ_P2x0
   venue: ReproNim webinar
   authors:
+  - Yaroslav O. Halchenko
+  presenters:
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2026-repronim-yoda-bids-webinar
 - date: 2026-02
@@ -104,24 +143,64 @@
   venue: CA Origami Retreat 2026
   authors:
   - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2026-ca-origami-retreat-aicoding
 - date: 2025-11
   kind: poster
   title: 'The Ecosystem of Standards in Neuroscience: Which Ones Are For You?'
   path: 2025-sfn-poster-data-standards.pdf
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2025-sfn-poster-data-standards.pdf
+  doi: 10.5281/zenodo.18333007
   venue: Society for Neuroscience (SfN) 2025
   authors:
   - Oliver Rübel
+  - Cody Baker
+  - Jyl Boline
+  - Kristofer Bouchard
+  - Andrew P. Davison
+  - Saskia de Vries
+  - Ben Dichter
+  - Andrey Fedorov
+  - Satrajit Ghosh
+  - Tom Gillespie
+  - Jeffrey S. Grethe
+  - Nicole Guittari
+  - Sean N. Hatton
+  - Erik Johnson
+  - David Keator
+  - David N. Kennedy
+  - Ryan Ly
+  - Chris Markiewicz
+  - Peyman Najafi
+  - Stephen Nichols
+  - Franco Pestilli
+  - Jean-Baptiste Poline
+  - Samuel Prince
+  - Kay A. Robbins
+  - Chris Rorden
+  - Melissa Kline Struhl
+  - Nile E.S. Tregoning
+  - Adam L. Tyson
+  - Thomas Wachtler
+  - Brock Wester
+  - Helen Yi
+  - Lyuba Zehl
+  - Kaiwen Zhuang
   - Yaroslav O. Halchenko
+  presenters:
+  - Oliver Rübel
   pid: xyzrins:publications/poster-2025-sfn-data-standards
 - date: 2025-10
   kind: talk
   title: 'Pragmatic YODA: overview of YODA principles and their wild life encounters'
   path: 2025-distribits-YODA.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2025-distribits-YODA.html
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/EuKVapscUQ4
   venue: distribits 2025
   authors:
+  - Yaroslav O. Halchenko
+  presenters:
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2025-distribits-yoda
 - date: 2025-02
@@ -132,32 +211,55 @@
   venue: CA Origami Retreat 2025
   authors:
   - Yaroslav O. Halchenko
-  pid: xyzrins:publications/talk-2025-ca-origami-retreat
-- date: 2024-08
-  kind: talk
-  title: '"What''s in the DataLad name" AKA How come DataLad?'
-  path: 2024-distribits-datalad-name.html
-  url: https://datasets.datalad.org/centerforopenneuroscience/talks/2024-distribits-datalad-name.html
-  venue: distribits 2024 (lightning talk) -- unverified, see the evidence
-  authors:
+  presenters:
   - Yaroslav O. Halchenko
-  pid: xyzrins:publications/talk-2024-distribits-datalad-name
+  pid: xyzrins:publications/talk-2025-ca-origami-retreat
 - date: 2024-06
   kind: talk
   title: SciOps from ReproNim
   path: 2024-repronim-reproflow-webinar/index.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2024-repronim-reproflow-webinar/index.html
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/SZ96Q6pwJzQ
   venue: ReproNim webinar
   authors:
   - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2024-repronim-reproflow-webinar
+- date: '2024-04-05'
+  kind: talk
+  title: 'DataLad-Registry: Bringing Benefits of Centrality to DataLad'
+  path: ''
+  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/_McJ1BtLsiQ
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/_McJ1BtLsiQ
+  venue: distribits 2024
+  authors:
+  - Isaac To
+  - Yaroslav O. Halchenko
+  presenters:
+  - Isaac To
+  pid: xyzrins:publications/talk-2024-distribits-datalad-registry
+- date: 2024-04
+  kind: talk
+  title: '"What''s in the DataLad name" AKA How come DataLad?'
+  path: 2024-distribits-datalad-name.html
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/2024-distribits-datalad-name.html
+  venue: distribits 2024 (lightning talk)
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2024-distribits-datalad-name
 - date: 2024-04
   kind: talk
   title: '"What''s in the DataLad sandwich" AKA DataLad "ecosystem"'
   path: 2024-distribits-datalad.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2024-distribits-datalad.html
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/Mkb7qpYaL7o
   venue: distribits 2024
   authors:
+  - Yaroslav O. Halchenko
+  presenters:
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2024-distribits-datalad
 - date: 2024-04
@@ -168,7 +270,35 @@
   venue: NSF POSE (Pathways to Enable Open-Source Ecosystems)
   authors:
   - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2024-nsf-pose-bids
+- date: '2023-11-30'
+  kind: talk
+  title: BIDS Talk & Q&A for 2024 The Neuro – Irv and Helga Cooper Foundation International
+    Prize
+  path: ''
+  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/6QoFWqfIZDU
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/6QoFWqfIZDU
+  venue: Open Science in Action Symposium, The Neuro, Montreal
+  authors:
+  - Ariel Rokem
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2024-neuro-prize-bids
+- date: '2023-07-22'
+  kind: talk
+  title: Research Data Management & Data tracking
+  path: ''
+  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/cYQWk8eQLlI
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/cYQWk8eQLlI
+  venue: 'OHBM 2023 Educational Course: Open and Reproducible Neuroimaging, Montreal'
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2023-ohbm-rdm-data-tracking
 - date: 2023-06
   kind: talk
   title: BIDS 4 DICOM WG-16
@@ -176,6 +306,8 @@
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2023-bids-dicom.html
   venue: DICOM WG-16 meeting
   authors:
+  - Yaroslav O. Halchenko
+  presenters:
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2023-bids-dicom
 - date: 2023-06
@@ -186,6 +318,8 @@
   venue: BRAIN Initiative Conference 2023 (short version)
   authors:
   - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2023-brain-dandi-imgdatasrc
 - date: 2023-06
   kind: talk
@@ -195,6 +329,8 @@
   venue: BRAIN Initiative Conference 2023
   authors:
   - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2023-brain-dandi
 - date: 2023-04
   kind: talk
@@ -203,6 +339,8 @@
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2023-lbl-building-dandi.html
   venue: Lawrence Berkeley National Laboratory (LBL)
   authors:
+  - Yaroslav O. Halchenko
+  presenters:
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2023-lbl-building-dandi
 - date: 2022-10
@@ -216,7 +354,12 @@
   - Michael Hanke
   - Adina Wagner
   - Benjamin Poldrack
+  - Stephan Heunis
+  - Michał Szczepanik
   - John Wodder
+  - Christian Moench
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/poster-2022-crcns-dataland
 - date: 2022-09
   kind: talk
@@ -225,6 +368,8 @@
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2022-nih-compcore.html
   venue: NIH SSCR pitch
   authors:
+  - Yaroslav O. Halchenko
+  presenters:
   - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2022-nih-compcore
 - date: 2022-09
@@ -235,13 +380,832 @@
   venue: ACNN Workshop 2022 (Texas), https://neurosciencenetwork.org/ACNN_Workshop_2022.html
   authors:
   - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2022-tx-big-neuroscience
+- date: '2021-08-26'
+  kind: talk
+  title: A guide to DANDI, the BRAIN Initiative archive for publishing and sharing neurophysiology
+    data
+  path: ''
+  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/8OMLmUnc6Cs
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/8OMLmUnc6Cs
+  venue: NWB User Days 2021 (HCK11)
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2021-nwb-dandi-guide
+- date: '2021-03-25'
+  kind: talk
+  title: DataLad - Research Data Management Made Easy
+  path: pdfdeck.html?talk=2021-yale-datalad-intro
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2021-yale-datalad-intro
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2021-yale-datalad-intro.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/pVrjRRrmKbY
+  venue: Yale-ReproNim Training Activities (YRTA)
+  authors:
+  - Adina Wagner
+  - Yaroslav O. Halchenko
+  presenters:
+  - Adina Wagner
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2021-yale-datalad-intro
+- date: 2021-02
+  kind: talk
+  title: ReproMan – Execution and Environment Manager
+  path: pdfdeck.html?talk=2021-abcd-repronim-reproman
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2021-abcd-repronim-reproman
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2021-abcd-repronim-reproman.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/grIVFbYH7YE
+  venue: ABCD-ReproNim course, week 10
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2021-abcd-repronim-reproman
 - date: 2020-12
   kind: talk
   title: Reproducible Execution of Data Collection/Processing
   path: 2020-repronim-reprocomp-webinar/index.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2020-repronim-reprocomp-webinar/index.html
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/dwBtrpI2iS0
   venue: ReproNim webinar
   authors:
   - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
   pid: xyzrins:publications/talk-2020-repronim-reprocomp-webinar
+- date: '2020-06-05'
+  kind: talk
+  title: Version control your data and computation using containers, DataLad and ReproMan,
+    and reproducible they be!
+  path: pdfdeck.html?talk=2020-repronim-containers-webinar
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2020-repronim-containers-webinar
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2020-repronim-containers-webinar.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/ix3lC6HGo-Q
+  slides: https://docs.google.com/presentation/d/1NvjpsrbDHz_9WivvYICTh2U8Xak8TFk5nyWLiCdrHAU
+  venue: ReproNim webinar
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2020-repronim-containers-webinar
+- date: '2019-12-06'
+  kind: talk
+  title: 'Taking control of your DICOM data: ReproIn/HeuDiConv tools'
+  path: pdfdeck.html?talk=2019-repronim-reproin-webinar
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2019-repronim-reproin-webinar
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2019-repronim-reproin-webinar.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/j2SKX37-w4c
+  slides: https://docs.google.com/presentation/d/14UNWQVY49c9Xc-7sj1FkoILXnt-wYjW404oqT-FtCW8
+  venue: ReproNim webinar
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2019-repronim-reproin-webinar
+- date: 2019-11
+  kind: talk
+  title: Making science more open and reproducible by design, tools can help
+  path: pdfdeck.html?talk=2019-brown-open-science
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2019-brown-open-science
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2019-brown-open-science.pdf
+  venue: Brown University
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2019-brown-open-science
+- date: 2019-09
+  kind: talk
+  title: 'Tales from the CON: A few studies of a curious mind'
+  path: pdfdeck.html?talk=2019-umass-tales
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2019-umass-tales
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2019-umass-tales.pdf
+  venue: UMass
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2019-umass-tales
+- date: 2019-08
+  kind: talk
+  title: Open Science Tools from the Center for Open Neuroscience
+  path: pdfdeck.html?talk=2019-mind-con-tools
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2019-mind-con-tools
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2019-mind-con-tools.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/Ao9ZIce7yn4
+  venue: MIND 2019
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2019-mind-con-tools
+- date: 2018-08
+  kind: talk
+  title: 'Tools from Center for Open Neuroscience: be Open by Design'
+  path: pdfdeck.html?talk=2018-mind-con-tools
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2018-mind-con-tools
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2018-mind-con-tools.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/RBaJn2Xtqzg
+  venue: MIND 2018
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2018-mind-con-tools
+- date: '2018-06-17'
+  kind: talk
+  title: Computational basis
+  path: ''
+  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/2Qm4krjaSfM
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/2Qm4krjaSfM
+  venue: 'OHBM 2018 Educational Course: Hands on reproducible brain imaging, Singapore'
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2018-ohbm-computational-basis
+- date: 2018-05
+  kind: talk
+  title: Variability of the Neuroimaging results across OS, and how to avoid it
+  path: pdfdeck.html?talk=2018-sobp-variability
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2018-sobp-variability
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2018-sobp-variability.pdf
+  venue: SOBP 2018
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2018-sobp-variability
+- date: '2018-03-02'
+  kind: talk
+  title: DataLad
+  path: ''
+  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/59CE6iOr45k
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/59CE6iOr45k
+  venue: NIF NeuroTools Webinar
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2018-nif-datalad-webinar
+- date: 2018-03
+  kind: talk
+  title: Got Something, Commit Something
+  path: pdfdeck.html?talk=2018-mcgill-datalad
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2018-mcgill-datalad
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2018-mcgill-datalad.pdf
+  venue: NIF/NIH online cast, McGill
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2018-mcgill-datalad
+- date: 2017-08
+  kind: talk
+  title: DataLad -- decentralized data distribution for consumption and sharing of scientific
+    datasets
+  path: pdfdeck.html?talk=2017-mind-datalad
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2017-mind-datalad
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2017-mind-datalad.pdf
+  venue: MIND 2017, Dartmouth, Hanover
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2017-mind-datalad
+- date: 2017-08
+  kind: talk
+  title: DataLad -- decentralized data distribution for consumption and sharing of scientific
+    datasets
+  path: pdfdeck.html?talk=2017-nih-datalad
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2017-nih-datalad
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2017-nih-datalad.pdf
+  venue: NIH, Bethesda
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2017-nih-datalad
+- date: 2017-08
+  kind: talk
+  title: DataLad -- Decentralized Distribution and Sharing of Scientific Datasets
+  path: pdfdeck.html?talk=2017-online-intensive-datalad
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2017-online-intensive-datalad
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2017-online-intensive-datalad.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/5R-lFlFBciE
+  venue: Online intensive, from Dartmouth
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2017-online-intensive-datalad
+- date: 2017-07
+  kind: talk
+  title: DataLad -- decentralized data distribution for consumption and sharing of scientific
+    datasets
+  path: pdfdeck.html?talk=2017-dartmouth-datalad
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2017-dartmouth-datalad
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2017-dartmouth-datalad.pdf
+  venue: Dartmouth, Hanover
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2017-dartmouth-datalad
+- date: 2016-10
+  kind: talk
+  title: DataLad -- decentralized data distribution for consumption and sharing of scientific
+    datasets
+  path: pdfdeck.html?talk=2016-crcns-datalad
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2016-crcns-datalad
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2016-crcns-datalad.pdf
+  venue: CRCNS 2016, Paris, France
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2016-crcns-datalad
+- date: 2016-07
+  kind: talk
+  title: Managing data should be as easy as managing code and software
+  path: pdfdeck.html?talk=2016-data-ecosystem-1slide
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2016-data-ecosystem-1slide
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2016-data-ecosystem-1slide.pdf
+  venue: Open Data Ecosystem for Neuroscience, Washington DC
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2016-data-ecosystem-1slide
+- date: 2016-06
+  kind: talk
+  title: DataLad -- decentralized data distribution for consumption and sharing of scientific
+    datasets
+  path: pdfdeck.html?talk=2016-ohbm-datalad
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2016-ohbm-datalad
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2016-ohbm-datalad.pdf
+  venue: OHBM 2016, Geneva, Switzerland
+  authors:
+  - Yaroslav O. Halchenko
+  - Benjamin Poldrack
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2016-ohbm-datalad
+- date: 2016-06
+  kind: talk
+  title: 'Resources for practicing PR4NI: pragmatic cursory overview'
+  path: pdfdeck.html?talk=2016-ohbm-pr4ni-resources
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2016-ohbm-pr4ni-resources
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2016-ohbm-pr4ni-resources.pdf
+  venue: OHBM 2016, Geneva, Switzerland
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2016-ohbm-pr4ni-resources
+- date: 2016-04
+  kind: talk
+  title: 'The road to open neuroscience: from analysis methods to software platforms'
+  path: pdfdeck.html?talk=2016-mrn-open-neuroscience
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2016-mrn-open-neuroscience
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2016-mrn-open-neuroscience.pdf
+  venue: MRN, Albuquerque
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2016-mrn-open-neuroscience
+- date: 2015-10
+  kind: talk
+  title: 'Virtues of cognitive neuroscience: from brain function to software platforms (NeuroDebian)'
+  path: pdfdeck.html?talk=2015-hackathon-neurodebian
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2015-hackathon-neurodebian
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2015-hackathon-neurodebian.pdf
+  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/Qxtco8tupdo
+  venue: Hackathon
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2015-hackathon-neurodebian
+- date: 2015-08
+  kind: talk
+  title: 'The road to open neuroscience: from analysis methods to software platforms'
+  path: pdfdeck.html?talk=2015-sabanci-open-neuroscience
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2015-sabanci-open-neuroscience
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2015-sabanci-open-neuroscience.pdf
+  venue: Sabanci University, Turkey
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2015-sabanci-open-neuroscience
+- date: 2015-06
+  kind: talk
+  title: Overview of statistical evaluation techniques adopted by publicly available MVPA
+    toolboxes
+  path: pdfdeck.html?talk=2015-ohbm-signitools
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2015-ohbm-signitools
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2015-ohbm-signitools.pdf
+  venue: OHBM 2015, Honolulu HI
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2015-ohbm-signitools
+- date: 2015-05
+  kind: talk
+  title: PyMVPA Workshop 2015
+  path: pdfdeck.html?talk=2015-york-pymvpa-workshop
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2015-york-pymvpa-workshop
+  venue: PyMVPA Workshop 2015, University of York
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  pid: xyzrins:publications/talk-2015-york-pymvpa-workshop
+- date: '2015'
+  kind: talk
+  title: 'Virtues of cognitive neuroscience: from brain function to software platforms'
+  path: pdfdeck.html?talk=2015-dartmouth-cs-colloquium
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2015-dartmouth-cs-colloquium
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2015-dartmouth-cs-colloquium.pdf
+  venue: CS Colloquium, Dartmouth
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2015-dartmouth-cs-colloquium
+- date: 2014-09
+  kind: talk
+  title: PyMVPA Workshop 2014
+  path: pdfdeck.html?talk=2014-giessen-pymvpa-workshop
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2014-giessen-pymvpa-workshop
+  venue: PyMVPA Workshop 2014, Justus-Liebig-Universität Giessen
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  pid: xyzrins:publications/talk-2014-giessen-pymvpa-workshop
+- date: 2014-07
+  kind: talk
+  title: '"To make a world a better place" or PyMVPA / NeuroDebian / ...'
+  path: pdfdeck.html?talk=2014-siemens-pymvpa-neurodebian
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2014-siemens-pymvpa-neurodebian
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2014-siemens-pymvpa-neurodebian.pdf
+  venue: Siemens, Princeton
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2014-siemens-pymvpa-neurodebian
+- date: 2014-04
+  kind: talk
+  title: Fail2Ban -- keep your boxes skiddie-free
+  path: pdfdeck.html?talk=2014-pycon-fail2ban
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2014-pycon-fail2ban
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2014-pycon-fail2ban.pdf
+  venue: PyCon 2014, Montreal, Canada
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2014-pycon-fail2ban
+- date: 2014-03
+  kind: talk
+  title: From statistical learning to an open-source, turnkey platform for neuroimaging
+  path: pdfdeck.html?talk=2014-sri-neuroimaging
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2014-sri-neuroimaging
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2014-sri-neuroimaging.pdf
+  venue: SRI 2014, Menlo Park, CA, USA
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2014-sri-neuroimaging
+- date: 2013-04
+  kind: talk
+  title: 'Open is not enough: benefits from Debian as an integrated, community-driven computing
+    platform'
+  path: pdfdeck.html?talk=2013-sea-debian
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2013-sea-debian
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2013-sea-debian.pdf
+  venue: SEA 2013, UCAR, Boulder CO
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2013-sea-debian
+- date: 2012-10
+  kind: poster
+  title: Investigation of the familiar face recognition model
+  path: posters/sfn-2012-familiar-faces.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/sfn-2012-familiar-faces.pdf
+  venue: Society for Neuroscience Annual Meeting (SfN 2012)
+  authors:
+  - Yaroslav O. Halchenko
+  - Jason Gors
+  - J. Swaroop Guntupalli
+  - James V. Haxby
+  - M. Ida Gobbini
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/poster-2012-sfn-familiar-faces
+- date: 2012-09
+  kind: talk
+  title: 'Applied NeuroDebian: Python in Neuroimaging'
+  path: pdfdeck.html?talk=2012-incf-neurodebian
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2012-incf-neurodebian
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2012-incf-neurodebian.pdf
+  venue: INCF 2012, Munich, Germany
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2012-incf-neurodebian
+- date: 2012-09
+  kind: talk
+  title: PyMVPA Course -- Overture
+  path: pdfdeck.html?talk=2012-pymvpa-course
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2012-pymvpa-course
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2012-pymvpa-course.pdf
+  venue: PyMVPA course, Magdeburg
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2012-pymvpa-course
+- date: 2012-06
+  kind: talk
+  title: 'Debian Med: The ultimate operating system for medicine, pre-clinical research and
+    bio-informatics'
+  path: pdfdeck.html?talk=2012-hdi-debian-med
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2012-hdi-debian-med
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2012-hdi-debian-med.pdf
+  venue: 'Health Data Initiative Forum III: The Health Datapalooza, Washington DC'
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2012-hdi-debian-med
+- date: 2012-02
+  kind: talk
+  title: Environments for efficient contemporary research in neuroimaging
+  path: pdfdeck.html?talk=2012-upenn-environments
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2012-upenn-environments
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2012-upenn-environments.pdf
+  venue: UPENN 2012, Philadelphia PA, USA
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2012-upenn-environments
+- date: 2011-11
+  kind: talk
+  title: Multivariate analysis strategies of neuroimaging data in PyMVPA
+  path: pdfdeck.html?talk=2011-sfn-pymvpa
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2011-sfn-pymvpa
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2011-sfn-pymvpa.pdf
+  venue: SfN 2011, Washington DC, USA
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2011-sfn-pymvpa
+- date: 2011-08
+  kind: talk
+  title: 'π''s in Debian or Scientific Debian: NumPy, SciPy and beyond'
+  path: pdfdeck.html?talk=2011-euroscipy-debian
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2011-euroscipy-debian
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2011-euroscipy-debian.pdf
+  venue: EuroScipy 2011, Paris, France
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2011-euroscipy-debian
+- date: 2011-08
+  kind: talk
+  title: 'More than batteries included: NeuroDebian'
+  path: pdfdeck.html?talk=2011-euroscipy-neurodebian
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2011-euroscipy-neurodebian
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2011-euroscipy-neurodebian.pdf
+  venue: EuroScipy 2011, Python in Neuroscience satellite, Paris
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  presenters:
+  - Michael Hanke
+  pid: xyzrins:publications/talk-2011-euroscipy-neurodebian
+- date: 2011-08
+  kind: talk
+  title: The virtues and sins of PyMVPA
+  path: pdfdeck.html?talk=2011-euroscipy-pymvpa
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2011-euroscipy-pymvpa
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2011-euroscipy-pymvpa.pdf
+  venue: EuroScipy 2011, Paris, France
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2011-euroscipy-pymvpa
+- date: 2011-07
+  kind: talk
+  title: 'PsychoPy Workshop: Coding, Git, et al.'
+  path: pdfdeck.html?talk=2011-psychopy-workshop
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2011-psychopy-workshop
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2011-psychopy-workshop.pdf
+  venue: PsychoPy workshop
+  authors:
+  - Yaroslav O. Halchenko
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2011-psychopy-workshop
+- date: 2011-06
+  kind: poster
+  title: 'NeuroDebian: versatile platform for brain imaging research'
+  path: posters/hbm-2011-neurodebian.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/hbm-2011-neurodebian.pdf
+  venue: Organization for Human Brain Mapping Annual Meeting (HBM 2011)
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  - James V. Haxby
+  presenters:
+  - Michael Hanke
+  pid: xyzrins:publications/poster-2011-hbm-neurodebian
+- date: 2011-04
+  kind: talk
+  title: Searchlight whereabouts in PyMVPA
+  path: pdfdeck.html?talk=2011-dartmouth-searchlight
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2011-dartmouth-searchlight
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2011-dartmouth-searchlight.pdf
+  venue: Brown bag talk, Dartmouth College
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2011-dartmouth-searchlight
+- date: 2011-04
+  kind: poster
+  title: Unsupervised brain parcellation from functional neuroimaging data
+  path: posters/cns-2011-parcellation.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/cns-2011-parcellation.pdf
+  venue: Cognitive Neuroscience Society Annual Meeting (CNS 2011)
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  - J. Swaroop Guntupalli
+  - Andy Connolly
+  - James V. Haxby
+  presenters:
+  - Michael Hanke
+  pid: xyzrins:publications/poster-2011-cns-parcellation
+- date: 2010-11
+  kind: poster
+  title: An integrated community-driven computing platform for neuroscience
+  path: posters/sfn-2010-neurodebian.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/sfn-2010-neurodebian.pdf
+  venue: Society for Neuroscience Annual Meeting (SfN 2010)
+  authors:
+  - Yaroslav O. Halchenko
+  - James V. Haxby
+  - Stefan Pollmann
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  pid: xyzrins:publications/poster-2010-sfn-neurodebian
+- date: 2010-08
+  kind: talk
+  title: Citations infrastructure in Debian
+  path: pdfdeck.html?talk=2010-debconf-citations
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2010-debconf-citations
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2010-debconf-citations.pdf
+  venue: DebConf10, New York City
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  pid: xyzrins:publications/talk-2010-debconf-citations
+- date: 2010-08
+  kind: talk
+  title: 'Debian: The ultimate platform for neuroimaging research'
+  path: pdfdeck.html?talk=2010-debconf-neurodebian
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2010-debconf-neurodebian
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2010-debconf-neurodebian.pdf
+  venue: DebConf10, New York City
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2010-debconf-neurodebian
+- date: '2010-05-22'
+  kind: poster
+  title: Transmodal Analysis of Neural Signals
+  path: posters/caos-2010-transmodal.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/caos-2010-transmodal.pdf
+  venue: Fourth Annual Rovereto Workshop on Concepts, Actions and Objects (CAOS 2010)
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  - James V. Haxby
+  - Stephen José Hanson
+  - Christoph S. Herrmann
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/poster-2010-caos-transmodal
+- date: '2010-05-21'
+  kind: poster
+  title: 'PyMVPA 0.5: A Major Update of the Comprehensive Framework for Statistical Learning
+    Analysis of Neural Data'
+  path: posters/caos-2010-pymvpa.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/caos-2010-pymvpa.pdf
+  venue: Fourth Annual Rovereto Workshop on Concepts, Actions and Objects (CAOS 2010)
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  - Emanuele Olivetti
+  presenters:
+  - Michael Hanke
+  pid: xyzrins:publications/poster-2010-caos-pymvpa
+- date: 2010-04
+  kind: poster
+  title: Improving efficiency in cognitive neuroscience research with NeuroDebian
+  path: posters/cns-2010-neurodebian.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/cns-2010-neurodebian.pdf
+  venue: Cognitive Neuroscience Society Annual Meeting (CNS 2010), Montréal
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  - James V. Haxby
+  - Stefan Pollmann
+  presenters:
+  - Michael Hanke
+  pid: xyzrins:publications/poster-2010-cns-neurodebian
+- date: 2010-04
+  kind: poster
+  title: Neural activity localization by predictive mapping between imaging modalities
+  path: posters/cns-2010-predictive-mapping.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/cns-2010-predictive-mapping.pdf
+  venue: Cognitive Neuroscience Society Annual Meeting (CNS 2010), Montréal
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  - James V. Haxby
+  - Stephen José Hanson
+  - Christoph S. Herrmann
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/poster-2010-cns-predictive-mapping
+- date: 2010-03
+  kind: talk
+  title: First PyMVPA Course Ever
+  path: pdfdeck.html?talk=2010-pymvpa-course
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2010-pymvpa-course
+  venue: First PyMVPA course, Department of Psychological and Brain Sciences, Dartmouth College
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  presenters:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2010-pymvpa-course
+- date: 2010-01
+  kind: poster
+  title: Statistical Learning Analysis in Neuroscience
+  path: posters/dartmouth-2010-pymvpa.pdf
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/posters/dartmouth-2010-pymvpa.pdf
+  venue: Neuroscience Day 2010, Dartmouth College
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  - Stephen José Hanson
+  - James V. Haxby
+  - Stefan Pollmann
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/poster-2010-dartmouth-pymvpa
+- date: 2009-11
+  kind: talk
+  title: An ecosystem of neuroimaging, statistical learning, and open-source software to make
+    research more efficient, more open, and more fun
+  path: pdfdeck.html?talk=2009-dartmouth-ecosystem
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2009-dartmouth-ecosystem
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2009-dartmouth-ecosystem.pdf
+  venue: Dartmouth College
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  pid: xyzrins:publications/talk-2009-dartmouth-ecosystem
+- date: 2009-11
+  kind: talk
+  title: 'PyMVPA: Where we are now, and where we are going'
+  path: pdfdeck.html?talk=2009-pymvpa-extravaganza
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2009-pymvpa-extravaganza
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2009-pymvpa-extravaganza.pdf
+  venue: PyMVPA Extravaganza 2009, Dartmouth College
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2009-pymvpa-extravaganza
+- date: '2009-04-17'
+  kind: talk
+  title: 'PyMVPA: Fathom Brain Function through Multivariate Pattern Analysis'
+  path: pdfdeck.html?talk=2009-hawaii-pymvpa
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2009-hawaii-pymvpa
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2009-hawaii-pymvpa.pdf
+  venue: Seminar Series in Machine Learning and Computational Biology, University of Hawaii
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2009-hawaii-pymvpa
+- date: 2009-04
+  kind: talk
+  title: Reliable Decoding of Neural Data
+  path: pdfdeck.html?talk=2009-nipy-decoding
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2009-nipy-decoding
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2009-nipy-decoding.pdf
+  venue: NiPy sprint
+  authors:
+  - Yaroslav O. Halchenko
+  - Michael Hanke
+  presenters:
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2009-nipy-decoding
+- date: 2009-04
+  kind: talk
+  title: 'PyMVPA: Fathom Brain Function with Multivariate Pattern Analysis'
+  path: pdfdeck.html?talk=2009-nipy-pymvpa
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2009-nipy-pymvpa
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2009-nipy-pymvpa.pdf
+  venue: NiPy sprint
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  presenters:
+  - Michael Hanke
+  pid: xyzrins:publications/talk-2009-nipy-pymvpa
+- date: 2009-01
+  kind: talk
+  title: 'Standing on the shoulders of giants: Multivariate pattern analysis in Python'
+  path: pdfdeck.html?talk=2009-bccn-pymvpa
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2009-bccn-pymvpa
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2009-bccn-pymvpa.pdf
+  venue: Bernstein Center for Computational Neuroscience (BCCN)
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2009-bccn-pymvpa
+- date: 2009-01
+  kind: talk
+  title: Modality-independent Analysis Of Neuroimaging Data With PyMVPA
+  path: pdfdeck.html?talk=2009-tu-berlin-pymvpa
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2009-tu-berlin-pymvpa
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2009-tu-berlin-pymvpa.pdf
+  venue: MKP talk at TU Berlin
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2009-tu-berlin-pymvpa
+- date: 2008-04
+  kind: talk
+  title: 'PyMVPA: A Python toolbox for machine-learning-based fMRI data analysis'
+  path: pdfdeck.html?talk=2008-cambridge-pymvpa
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2008-cambridge-pymvpa
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2008-cambridge-pymvpa.pdf
+  venue: Talk in Cambridge
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  - James V. Haxby
+  pid: xyzrins:publications/talk-2008-cambridge-pymvpa
+- date: 2008-03
+  kind: talk
+  title: Classifier-based analysis toolbox for Neuroimaging
+  path: pdfdeck.html?talk=2008-nipy-sprint-pymvpa
+  url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2008-nipy-sprint-pymvpa
+  pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2008-nipy-sprint-pymvpa.pdf
+  venue: NiPy Code Sprint
+  authors:
+  - Michael Hanke
+  - Yaroslav O. Halchenko
+  pid: xyzrins:publications/talk-2008-nipy-sprint-pymvpa
