@@ -332,14 +332,18 @@ everything else (derivatives, studies, NEMAR mirror) can integrate.
 %%{init: {'theme': 'base', 'themeVariables': {'fontSize': '26px', 'primaryColor': '#fdf6e3', 'primaryBorderColor': '#8b6f47', 'lineColor': '#8b6f47'}}}%%
 flowchart LR
   DICOM[DICOM: scanner / clinic] -- HeuDiConv --> BIDS[BIDS dataset]
-  NWB[NWB on DANDI / EMBER] -- nwb2bids --> BIDS
+  NWB[NWB] -- nwb2bids --> BIDS
+  NWB --> DANDI
   BIDS --> ON[OpenNeuro]
+  BIDS --> DANDI[DANDI / EMBER]
+  DANDI <-. cross-ref .-> ON
   ON -- DataLad --> GH[GitHub / datasets.datalad.org]
-  ON -- mirror --> NEMAR[NEMAR]
-  NEMAR --> NSG[NSG compute]
+  DANDI -- DataLad --> DGH[GitHub: dandisets, dandizarrs]
+  ON -- mirror --> NEMAR[NEMAR + NSG compute]
   ON --> OND[OpenNeuroDerivatives]
   GH --> YOU[your study dataset]
   OND --> YOU
+  DGH --> YOU
 </pre>
 </div>
 
