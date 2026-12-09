@@ -145,6 +145,8 @@ invitation for the right-most column.  Now the other half.
 
 <object class="dia" data="pics/academic-clinician_tuned/base.svg"></object>
 
+<p style="position:absolute;left:0;right:0;bottom:-40px;font-size:0.5em;margin:0;">Longer version of this story (for an iEEG group): <a href="https://talks.centerforopenneuroscience.org/2026-dhmc-ieeg.html#/"><em>Open Neuroscience Infrastructure for Intracranial EEG</em></a> (DHMC, October 2026)</p>
+
 Note:
 Clinic/vendors on the left: hardware, DICOM, PACS. Academia on the
 right: NWB, BIDS, archives. Most neuro data is *born* on the left.
@@ -278,6 +280,31 @@ nwb2bids.  Unhide only if he drops it.
 
 Note:
 Labels are live filters -- counts change, click through.
+
+----
+
+<!-- Copied from 2026-repronim-YODA-BIDS-webinar.html #/4/7 -->
+
+### Provenance for BIDS: BEP028
+
+**[BEP028](https://github.com/bids-standard/BEP028_BIDSprov)**: BIDS Extension Proposal for Provenance
+
+- `datalad run` provenance can map to PROV records
+  (see [metalad:runprov](https://github.com/datalad/datalad-metalad/blob/master/datalad_metalad/extractors/runprov.py))
+- BEP028 proposes W3C PROV standard for BIDS
+- Captures: **Activities** (what ran), **Entities** (inputs/outputs), **Agents** (tools)
+  ![](pics/borrowed/w3c-prov-essentials.png)<!-- .element: style="height:260px;margin:0.2em;" -->
+  ![](pics/borrowed/w3c-prov-component2.png)<!-- .element: style="height:330px;margin:0.2em;" -->
+  <br/><small>From: [www.w3.org/TR/prov-dm/](https://www.w3.org/TR/prov-dm/)</small>
+- JSON-LD format (machine-readable, queryable)
+
+**Details & Examples**: [BIDS PR 2099](https://github.com/bids-standard/bids-specification/pull/2099)
+
+Note:
+For engineers: the ad-hoc thing we started with is the DATALAD RUNCMD
+JSON blob in a commit message; BEP028 is where it becomes a standard,
+W3C PROV in JSON-LD, so any tool -- not only DataLad -- can emit and
+consume it.
 
 </textarea></section>
 </section>
