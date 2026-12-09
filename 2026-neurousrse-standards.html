@@ -1,0 +1,452 @@
+<!doctype html>
+
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<!-- Edit me start! -->
+		<title>Use, Integrate, Contribute: DICOM, BIDS, OpenNeuro, NEMAR</title>
+		<meta name="description" content="Neuro US-RSE virtual meetup, 10 minutes, following Cody Baker's NWB + DANDI + EMBER. DICOM (and its work groups), BIDS, OpenNeuro and NEMAR -- and the many ways an RSE can not only use, but integrate with and contribute to standards and archives.">
+		<meta name="author" content=" Yaroslav O. Halchenko ">
+		<!-- Edit me end! -->
+
+		<link rel="stylesheet" href="css/custom.css">
+
+		<link rel="stylesheet" href="reveal.js/dist/reset.css">
+		<link rel="stylesheet" href="reveal.js/dist/reveal.css">
+		<link rel="stylesheet" href="reveal.js/dist/theme/beige.css">
+
+		<!-- Theme used for syntax highlighted code -->
+		<link rel="stylesheet" href="reveal.js/plugin/highlight/monokai.css">
+
+		<style>
+		  /* The incrementally-revealed backbone diagram is always the same size */
+		  .reveal object.dia { width: 1300px; height: 731px; }
+		  /* See 2026-dhmc-ieeg.html: drop <p> margins around markdown images */
+		  .reveal .slides section > p:has(> img:only-child),
+		  .reveal .slides section > p:has(> a > img:only-child) { margin: 0; }
+		  /* The Use / Integrate / Contribute grid */
+		  .reveal table.uic { font-size: 0.6em; width: 100%; }
+		  .reveal table.uic th, .reveal table.uic td { vertical-align: top; padding: 0.3em 0.5em; }
+		  .reveal table.uic th:first-child { width: 14%; }
+		</style>
+
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+<!--
+  A 10-minute follow-up to Cody Baker's NWB + DANDI + EMBER talk at the
+  Neuro US-RSE virtual meetup.  Trimmed from 2026-dhmc-ieeg.html (same
+  markdown-first convention: one textarea per horizontal stack, "----"
+  between slides, ".slide:" comments, "Note:" speaker notes) and reuses
+  its academic-clinician backbone diagram.
+
+  Spine: Use -> Integrate -> Contribute, walked through DICOM (its work
+  groups), BIDS, OpenNeuro and NEMAR, ending in a grid of "ways in".
+  Slides whose notes say SKIP CANDIDATE are the first to drop if Cody
+  runs over.
+-->
+
+<section>
+  <section>
+	<a href="http://centerforopenneuroscience.org/"><img data-src="pics/con-ccn-dartmouth-letterhead.svg" style="height:150px;"></a>
+	<h2 style="margin-top:0.3em;margin-bottom:0.3em;">Use, Integrate, Contribute</h2>
+	<p style="margin-top:0.3em;margin-bottom:0.3em;font-size:0.8em;font-style:italic;">
+	  <strong>DICOM &middot; BIDS &middot; OpenNeuro &middot; NEMAR &mdash; many ways into standards and archives</strong>
+	</p>
+	<p style="margin:0;font-size:0.55em;">
+	  Following Cody Baker&rsquo;s <em>An introduction to the NIH data archives for neurophysiology and behavior (DANDI &amp; EMBER)</em>
+	</p>
+
+	<div style="margin-top:0.3em;text-align:center">
+	<table style="border: none;">
+	<tr>
+	  <td style="vertical-align:top">
+		Yaroslav O. Halchenko<br>
+		<small><a href="https://twitter.com/yarikoptic" target="_blank"><img data-src="pics/twitter.png" style="height:30px;margin:0px" />@yarikoptic</a></small>
+		<small><a href="https://fosstodon.org/@yarikoptic" target="_blank"><img data-src="pics/mastodon-icon.svg" style="height:30px;margin:0px;margin-right:0.1em" />@yarikoptic@fosstodon.org</a></small><br>
+		<small><a href="https://orcid.org/0000-0003-3456-2493" target="_blank">ORCID 0000-0003-3456-2493</a></small>
+	  </td>
+	</tr>
+	<tr>
+	  <td>
+		<small><br><a href="http://centerforopenneuroscience.org/" target="_blank">Center for Open Neuroscience</a>
+		  <br><a href="https://pbs.dartmouth.edu/" target="_blank">Department of Psychological and Brain Sciences</a>
+		  <br><a href="https://www.dartmouth.edu/ccn/" target="_blank">Center for Cognitive Neuroscience</a><br>
+		  <a href="http://www.dartmouth.edu" target="_blank">Dartmouth College, New Hampshire, USA</a></small>
+		<img style="width:160px; margin: 0px" data-src="pics/2026-neurousrse-standards-qrcode.png"/>
+	  </td>
+	</tr>
+	</table>
+	</div>
+
+	<small>
+	  <strong>Neuro US-RSE virtual meetup &mdash; December 9th, 2026</strong><br/>
+	  Live slides/<a href="https://datasets.datalad.org/centerforopenneuroscience/talks/.git">Sources</a>:
+	  <a href="https://datasets.datalad.org/centerforopenneuroscience/talks/2026-neurousrse-standards.html">https://datasets.datalad.org/centerforopenneuroscience/talks/2026-neurousrse-standards.html</a>
+	</small>
+	<br>
+	<small>
+	  <a href="https://bids.neuroimaging.io/" target="_blank"><img style="height:100px;margin:15px" data-src="pics/BIDS_Logo.png"/></a>
+	  <a href="https://openneuro.org" target="_blank"><img style="height:100px;margin:15px" data-src="pics/borrowed/openneuro_logo.png"/></a>
+	  <a href="http://datalad.org" target="_blank"><img style="height:100px;margin:15px" data-src="pics/datalad_D.svg"/></a>
+	  <a href="http://repronim.org" target="_blank"><img style="height:100px;margin:15px" data-src="pics/repronim-logo-vertical.svg"/></a>
+	  <a href="https://standforukraine.com/" target="_blank"><img style="height:100px;margin:15px" data-src="pics/Ukrainian_Blue-Yellow_ribbon.svg"/></a>
+	</small>
+	<aside class="notes">
+	  Hand-off from Cody: he showed the BRAIN archives for neurophysiology
+	  and behavior (DANDI, EMBER), the two formats under them (NWB, BIDS),
+	  and how we built it all through CON's five actions.  I take the
+	  other half: DICOM, where the data is born; BIDS beyond nwb2bids;
+	  OpenNeuro and NEMAR, the archives built on BIDS.  One message: for
+	  an RSE these are not just things to *use*.
+	</aside>
+  </section>
+</section>
+
+
+<!-- The thesis -->
+<section data-markdown data-separator="^\n----\n"><textarea data-template>
+
+## Standards and archives are not (only) products to consume
+
+<p style="font-size:0.6em;">Cody: how <em>we</em> built them &mdash; Reuse &middot; Compose &middot; Extend &middot; Standardize &middot; Automate.<br/>Now: how <em>you</em> get in.</p>
+
+<table class="uic" style="font-size:0.7em;">
+<tr><th>Use</th><th>Integrate</th><th>Contribute</th></tr>
+<tr>
+<td>convert your data, deposit it, download others'</td>
+<td>build <em>bridges</em>: converters, mirrors, viewers, pipelines that speak the standard</td>
+<td>use cases, examples, reviews, bug reports, patches, proposals &mdash; and maintenance</td>
+</tr>
+</table>
+
+### Each step to the right makes the standard <em>yours</em>
+
+<p class="fragment" style="font-size:0.8em;">RSEs are <strong>uniquely placed</strong> for the two right columns: we see where the data, the code and the standard disagree</p>
+
+Note:
+Cody's "Lessons learned" walked CON's five actions -- that is the
+builder's view.  These three verbs are the newcomer's view of the same
+thing.  Cody's "100% open source" slide (248 repositories) is the
+invitation for the right-most column.  Now the other half.
+
+</textarea></section>
+
+
+<!-- DICOM -->
+<section>
+<section data-markdown data-separator="^\n----\n"><textarea data-template>
+
+### Two communities, a thin line of correspondence
+
+<object class="dia" data="pics/academic-clinician_tuned/base.svg"></object>
+
+Note:
+Clinic/vendors on the left: hardware, DICOM, PACS. Academia on the
+right: NWB, BIDS, archives. Most neuro data is *born* on the left.
+
+----
+
+### DICOM: where (most) neuro data is born
+
+<object class="dia" data="pics/academic-clinician_tuned/wg32.svg"></object>
+
+----
+
+<!-- .slide: data-transition="slide" -->
+
+## DICOM is made by work groups &mdash; and is open to comment
+
+- [WG-16 Magnetic Resonance](https://www.dicomstandard.org/activity/wgs/wg-16) &mdash; MRI; where BIDS has been [knocking on the door](https://datasets.datalad.org/centerforopenneuroscience/talks/2023-bids-dicom.html)
+- [WG-32 Neurophysiology Data](https://www.dicomstandard.org/activity/wgs/wg-32) &mdash; EEG / iEEG / EMG &hellip; *ephys in DICOM*
+- [WG-04 Compression](https://www.dicomstandard.org/activity/wgs/wg-04) &mdash; which is where the ephys lossy-compression question goes
+- [WG-18 Clinical Trials and Research](https://www.dicomstandard.org/activity/wgs/wg-18)
+- &hellip; [all work groups](https://www.dicomstandard.org/activity/wgs), with public minutes
+
+### Ways in
+
+- **Comment** on drafts during [public comment](https://www.dicomstandard.org/comment)
+- **Report** research gotchas to the [manufacturers](https://docs.google.com/spreadsheets/d/1wcal4qi2z14bSKm7lTuqyzb3FdvmCDfXHl0iMhIFeaE/edit?gid=0#gid=0) &mdash; they mostly do not hear from us
+- **Integrate**: keep DICOMs as `sourcedata/`, convert reproducibly (next: HeuDiConv)
+
+----
+
+<!-- .slide: data-transition="slide" -->
+
+[![](pics/borrowed/dicom-wg32-compression-rfc-20261008.png)<!-- .element: style="height:650px;" -->](https://www.dicomstandard.org/comment)
+
+### Ask: does lossy compression change <em>your</em> ephys analysis? Let's measure &mdash; and comment!
+
+Note:
+WG-32 draft for compressing neurophysiology waveforms. The people who
+can tell whether "visually lossless" is "analytically lossless" are
+the ones running the pipelines -- i.e. us.
+
+</textarea></section>
+</section>
+
+
+<!-- BIDS -->
+<section>
+<section data-markdown data-separator="^\n----\n"><textarea data-template>
+
+### Academic side: NWB (Cody) and BIDS (now)
+
+<object class="dia" data="pics/academic-clinician_tuned/standards.svg"></object>
+
+----
+
+<!-- .slide: data-transition="slide" -->
+
+### BIDS: a dataset standard, and an integration hub
+
+<div class="faces" data-people="russell-poldrack chris-markiewicz dora-hermes">
+  <a class="face" href="https://centerforopenneuroscience.org/whoweare" target="_blank" title="Russell A. Poldrack — Albert Ray Lang Professor of Psychology, Stanford University"><img data-src="pics/con-whoweare/russell-poldrack.jpg" alt="Russell A. Poldrack"/></a>
+  <a class="face" href="https://centerforopenneuroscience.org/whoweare#chris_markiewicz_" target="_blank" title="Chris Markiewicz — Stanford University, Poldrack Lab"><img data-src="pics/con-whoweare/chris-markiewicz.jpg" alt="Chris Markiewicz"/></a>
+  <a class="face" href="https://centerforopenneuroscience.org/whoweare" target="_blank" title="Dora Hermes — Mayo Clinic, Rochester, MN"><img data-src="pics/con-whoweare/dora-hermes.jpg" alt="Dora Hermes"/></a>
+</div>
+
+<table style="border:none;width:100%;">
+<tr style="vertical-align:middle;border-bottom:none;">
+<td style="width:28%;text-align:center;">
+<img data-src="pics/borrowed/dicom2bids-justbids.png" style="width:295px;height:340px;" alt="DICOMs reorganized into a BIDS dataset"/>
+</td>
+<td style="width:72%;text-align:left;">
+<ul style="font-size:0.7em;">
+<li><strong>One layout</strong> &mdash; <code>sub-&lt;label&gt;/[ses-&lt;label&gt;/]&lt;datatype&gt;/</code>, parseable file names, JSON + TSV metadata. <em>You have seen one BIDS dataset, you have seen them all.</em></li>
+<li><strong>Machine-readable <a href="https://github.com/bids-standard/bids-specification/tree/master/src/schema">schema</a></strong> &mdash; the <a href="https://github.com/bids-standard/bids-validator">validator</a>, the docs and tooling are generated from it</li>
+<li><strong>Bridges in</strong>:
+  <a href="https://github.com/nipy/heudiconv">HeuDiConv</a> (DICOM &rarr; BIDS),
+  <a href="https://github.com/con/nwb2bids">nwb2bids</a> (NWB/DANDI &rarr; BIDS, as Cody showed),
+  <a href="https://bids-specification--2307.org.readthedocs.build/en/2307/modality-specific-files/microelectrode-electrophysiology.html">BEP032</a> (NWB <em>inside</em> BIDS)</li>
+<li><strong>Bridges out</strong>: <a href="https://bids-apps.neuroimaging.io/apps/">BIDS-Apps</a> (fMRIPrep, MRIQC, &hellip;), <a href="https://github.com/bids-standard/pybids">PyBIDS</a>, archives</li>
+<li><strong>An amendment process</strong> &mdash; <a href="https://bids.neuroimaging.io/extensions/">BIDS Extension Proposals (BEPs)</a> and open PR review</li>
+</ul>
+</td>
+</tr>
+</table>
+
+----
+
+<!-- .slide: data-transition="slide" -->
+
+<!-- .slide: data-visibility="hidden" -->
+
+### Integrate: [nwb2bids](https://github.com/con/nwb2bids) &mdash; dandisets as BIDS
+
+[![](pics/borrowed/bids-dandisets-dashboard-20261008.png)<!-- .element: style="height:700px;" -->](https://github.com/bids-dandisets/dashboard?tab=readme-ov-file#dandisets)
+
+Note:
+Hidden: Cody's "Two formats hold everything up" slide already covers
+nwb2bids.  Unhide only if he drops it.
+
+----
+
+## Contribute to BIDS: no change is "too small"
+
+<div class="faces" data-people="chris-markiewicz">
+  <a class="face" href="https://centerforopenneuroscience.org/whoweare#chris_markiewicz_" target="_blank" title="Chris Markiewicz — Stanford University, Poldrack Lab"><img data-src="pics/con-whoweare/chris-markiewicz.jpg" alt="Chris Markiewicz"/></a>
+</div>
+
+- **Ask / answer**: [`opinions wanted`](https://github.com/bids-standard/bids-specification/issues?q=is%3Aissue+is%3Aopen+label%3A%22opinions+wanted%22), [`good first issue`](https://github.com/bids-standard/bids-specification/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+- **Examples**: add a valid dataset to [bids-examples](https://github.com/bids-standard/bids-examples) &mdash; secures *your* use case against future changes
+- **Review** [BEPs in flight](https://github.com/bids-standard/bids-specification/pulls?q=is%3Apr+is%3Aopen+label%3ABEP) &mdash; e.g. [BEP032 microelectrode ephys](https://github.com/bids-standard/bids-specification/pull/2307)
+- **Lift your ad-hoc solution upstream** &mdash; ours: `datalad run` records &rarr; [BEP028 provenance](https://github.com/bids-standard/BEP028_BIDSprov)
+- **Code**: [validator](https://github.com/bids-standard/bids-validator), [schema](https://github.com/bids-standard/bids-specification/tree/master/src/schema), [BIDS 2.0 board](https://github.com/orgs/bids-standard/projects/10)
+- **Govern**: maintainers and steering group are [elected from contributors](https://bids.neuroimaging.io/collaboration/governance.html)
+
+<p style="font-size:0.6em;">Start at <a href="https://github.com/bids-standard/bids-specification/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> &middot; <a href="https://bids.neuroimaging.io/collaboration/contributors.html">hundreds of contributors</a> already did</p>
+
+Note:
+Labels are live filters -- counts change, click through.
+
+</textarea></section>
+</section>
+
+
+<!-- Archives -->
+<section>
+<section data-markdown data-separator="^\n----\n"><textarea data-template>
+
+### OpenNeuro &mdash; the BIDS archive
+
+<div class="faces" data-people="russell-poldrack chris-markiewicz">
+  <a class="face" href="https://centerforopenneuroscience.org/whoweare" target="_blank" title="Russell A. Poldrack — Albert Ray Lang Professor of Psychology, Stanford University"><img data-src="pics/con-whoweare/russell-poldrack.jpg" alt="Russell A. Poldrack"/></a>
+  <a class="face" href="https://centerforopenneuroscience.org/whoweare#chris_markiewicz_" target="_blank" title="Chris Markiewicz — Stanford University, Poldrack Lab"><img data-src="pics/con-whoweare/chris-markiewicz.jpg" alt="Chris Markiewicz"/></a>
+</div>
+
+[![](pics/borrowed/openneuro-ieeg-webshote-20261008.png)<!-- .element: style="width:1050px;" -->](https://openneuro.org/)
+
+[BRAIN Initiative](https://www.nih.gov/brain) archive for MRI, PET, EEG, MEG, iEEG, &hellip; human data
+(Stanford-led, with **Dartmouth/CON** as Co-I), live since 2017. [openneuro.org](https://openneuro.org)
+
+----
+
+## OpenNeuro: more than an upload form
+
+- **BIDS at the gate** &mdash; the validator runs on every upload
+- **Every dataset is a [DataLad](https://www.datalad.org) dataset** &mdash; on [GitHub](https://github.com/OpenNeuroDatasets) and on [datasets.datalad.org](https://datasets.datalad.org/?dir=/openneuro)
+  - so it is cloneable, versioned, and composable into *your* study
+- **Integrate**: [OpenNeuroDerivatives](https://github.com/OpenNeuroDerivatives) (fMRIPrep/MRIQC over the archive), [OpenNeuroStudies](https://github.com/OpenNeuroStudies) (BIDS "study" datasets), [NEMAR](https://nemar.org) (next)
+- **Contribute**: open source &mdash; [OpenNeuroOrg/openneuro](https://github.com/OpenNeuroOrg/openneuro), [issues](https://github.com/OpenNeuroOrg/openneuro/issues), [docs](https://docs.openneuro.org)
+
+Note:
+DataLad backend is the CON piece of OpenNeuro: we did not build a
+separate archive, we made its datasets plain git/git-annex so that
+everything else (derivatives, studies, NEMAR mirror) can integrate.
+
+----
+
+### NEMAR &mdash; Neuroelectromagnetic Data Archive and Tools Resource
+
+<div class="faces" data-people="seyed-yahya-shirazi">
+  <a class="face" href="https://centerforopenneuroscience.org/whoweare" target="_blank" title="Seyed (Yahya) Shirazi — Assistant Project Scientist, SCCN, UC San Diego"><img data-src="pics/con-whoweare/seyed-yahya-shirazi.jpg" alt="Seyed (Yahya) Shirazi"/></a>
+</div>
+
+[![](pics/borrowed/nemar-webshote-20261008.png)<!-- .element: style="width:1050px;" -->](https://nemar.org)
+
+[nemar.org](https://nemar.org) &mdash; SCCN + SDSC, UC San Diego (NIH/NIMH R24MH120037)
+
+----
+
+## NEMAR: an archive built by *integrating* another
+
+- **Auto-mirrors** OpenNeuro EEG / MEG / iEEG &mdash; BIDS in, no re-upload ([nemarDatasets](https://github.com/nemarDatasets))
+- **850+ datasets, ~42K participants, 64+ TB**
+- Compute bridge to [SDSC / Neuroscience Gateway](https://nsgprod.sdsc.edu:8443/portal2/login!input.action#) &mdash; analyze without downloading
+- Search / filter by **[HED](https://www.hedtags.org)** annotation coverage
+- **Contribute**: annotate *what happened when* with HED
+  &mdash; tools at [hedtools.org](https://hedtools.org/hed), AI-assisted [HEDit](https://annotation.garden/hedit/),
+  standard on [GitHub](https://github.com/hed-standard)
+
+----
+
+### Integration, not re-implementation
+
+<div class="mermaid" style="zoom:1.5;">
+<pre>
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '26px', 'primaryColor': '#fdf6e3', 'primaryBorderColor': '#8b6f47', 'lineColor': '#8b6f47'}}}%%
+flowchart LR
+  DICOM[DICOM: scanner / clinic] -- HeuDiConv --> BIDS[BIDS dataset]
+  NWB[NWB on DANDI / EMBER] -- nwb2bids --> BIDS
+  BIDS --> ON[OpenNeuro]
+  ON -- DataLad --> GH[GitHub / datasets.datalad.org]
+  ON -- mirror --> NEMAR[NEMAR]
+  NEMAR --> NSG[NSG compute]
+  ON --> OND[OpenNeuroDerivatives]
+  GH --> YOU[your study dataset]
+  OND --> YOU
+</pre>
+</div>
+
+<p style="font-size:0.6em;">Every arrow is somebody's tool &mdash; most were written by RSEs who first <em>used</em> both ends</p>
+
+Note:
+SKIP CANDIDATE if time is short -- the ecosystem diagram makes the
+same point.
+
+----
+
+<!-- .slide: data-transition="slide" -->
+
+### Standards provide the lingua; archives and tools compose
+
+<object class="dia" data="pics/academic-clinician_tuned/ecosystem.svg"></object>
+
+</textarea></section>
+</section>
+
+
+<!-- Take home -->
+<section data-markdown data-separator="^\n----\n"><textarea data-template>
+
+## Many ways in &mdash; pick a cell this afternoon
+
+<table class="uic">
+<tr><th></th><th>Use</th><th>Integrate</th><th>Contribute</th></tr>
+<tr><th>DICOM</th>
+<td>keep it as <code>sourcedata/</code></td>
+<td><a href="https://github.com/nipy/heudiconv">HeuDiConv</a> / <a href="https://github.com/rordenlab/dcm2niix">dcm2niix</a> &rarr; BIDS</td>
+<td><a href="https://www.dicomstandard.org/comment">public comment</a>; <a href="https://www.dicomstandard.org/activity/wgs/wg-32">WG-32</a> lossy-compression analysis; report vendor gotchas</td></tr>
+<tr><th>NWB<br/><small>(Cody)</small></th>
+<td><a href="https://github.com/NeurodataWithoutBorders/nwb-guide">NWB GUIDE</a>, <a href="https://neuroconv.readthedocs.io/">NeuroConv</a></td>
+<td><a href="https://neurosift.app">Neurosift</a>, <a href="https://github.com/con/nwb2bids">nwb2bids</a></td>
+<td><a href="https://github.com/catalystneuro/neuroconv">converters</a> for your rig, <a href="https://nwb-extensions.github.io">extensions</a></td></tr>
+<tr><th>BIDS</th>
+<td>organize, <a href="https://github.com/bids-standard/bids-validator">validate</a></td>
+<td><a href="https://bids-apps.neuroimaging.io/apps/">BIDS-Apps</a>, <a href="https://github.com/bids-standard/pybids">PyBIDS</a></td>
+<td><a href="https://github.com/bids-standard/bids-examples">examples</a>, <a href="https://github.com/bids-standard/bids-specification/pulls?q=is%3Apr+is%3Aopen+label%3ABEP">review BEPs</a>, <a href="https://github.com/bids-standard/bids-specification/issues?q=is%3Aopen+label%3A%22good+first+issue%22">first issues</a></td></tr>
+<tr><th>DANDI / EMBER<br/><small>(Cody)</small></th>
+<td>deposit; <a href="https://dandi.github.io/example-notebooks">stream</a>, don't download</td>
+<td><a href="https://github.com/dandi/dandi-cli">API / dandi-cli</a>, <a href="https://hub.dandiarchive.org">JupyterHub</a>, <a href="https://hearth.emberarchive.org">HEARTH</a></td>
+<td>all open source (<a href="https://github.com/dandi">dandi</a>, <a href="https://github.com/brain-bbqs">brain-bbqs</a>); <a href="https://github.com/dandi-compute">DANDI Compute</a> pipelines</td></tr>
+<tr><th>OpenNeuro</th>
+<td>deposit, download</td>
+<td>clone as <a href="https://github.com/OpenNeuroDatasets">DataLad datasets</a>; derivatives</td>
+<td><a href="https://github.com/OpenNeuroOrg/openneuro/issues">issues/PRs</a>; <a href="https://github.com/OpenNeuroStudies">OpenNeuroStudies</a></td></tr>
+<tr><th>NEMAR</th>
+<td>search by HED, explore</td>
+<td>NSG compute without download</td>
+<td><a href="https://annotation.garden/hedit/">HED annotations</a></td></tr>
+</table>
+
+<h3 style="margin-top:0.6em;">Contribution need not be code: a use case, an example, a review all count</h3>
+
+Note:
+If they remember one slide, this one. Each row is a door; none
+requires buying in 100%.
+
+</textarea></section>
+
+
+<section data-transition-speed="zoom" data-markdown><textarea data-template>
+
+# Thank you!
+
+### Questions?
+
+![](pics/humancarrot_3_bike.svg)<!-- .element: style="height:500px;" -->
+
+<small>
+Longer versions: <a href="2026-dhmc-ieeg.html">Open Neuroscience Infrastructure for iEEG</a> &middot;
+<a href="2026-usrse-con-talk.html">Two Decades of RSEing Open (Neuro)Science at CON</a> (US-RSE'26) &middot;
+<a href="2023-bids-dicom.html">BIDS 4 DICOM WG-16</a>
+</small>
+
+</textarea></section>
+
+<!-- End of slides -->
+
+
+			</div>
+		</div>
+
+		<script src="reveal.js/dist/reveal.js"></script>
+		<script src="reveal.js/plugin/notes/notes.js"></script>
+		<script src="reveal.js/plugin/markdown/markdown.js"></script>
+		<script src="reveal.js/plugin/highlight/highlight.js"></script>
+		<script src="reveal.js-mermaid-plugin/plugin/mermaid/mermaid.js"></script>
+		<script>
+		  Reveal.initialize({
+			hash: true,
+			width: 1400, height: 1050,
+			margin: 0.1,
+			minScale: 0.2, maxScale: 1.0,
+			progress: true, history: true, center: true,
+			controls: true, slideNumber: 'c',
+			pdfSeparateFragments: false,
+			pdfMaxPagesPerSlide: 1,
+			pdfPageHeightOffset: -1,
+			transition: ['slide', 'fade'],
+			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes, RevealMermaid ]
+		  });
+		  // Give arrow keys back to reveal.js after a click inside an embedded SVG
+		  document.querySelectorAll('object').forEach(o =>
+			  o.addEventListener('mouseleave', () => o.blur()));
+		</script>
+	</body>
+</html>

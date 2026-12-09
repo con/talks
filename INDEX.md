@@ -295,6 +295,31 @@ Cross-references in the per-topic lookup point at the shelved path
     the deck); regenerate a fresh one for new decks with
     `tools/mk_whoweare.py`.
 
+### `2026-neurousrse-standards.html` — *Use, Integrate, Contribute: DICOM, BIDS, OpenNeuro, NEMAR*
+- **Venue / date**: Neuro US-RSE virtual meetup (Zoom), 2026-12-09;
+  10 min, a separate talk right after Cody Baker's *An introduction to the NIH data
+  archives for neurophysiology and behavior (DANDI & EMBER)* (scale,
+  NWB + BIDS, streaming, Neurosift, DANDI Compute, HEARTH, "100% open
+  source", five-actions lessons); overlapping nwb2bids slide kept hidden.
+- **Spine**: *Use → Integrate → Contribute* walked through DICOM (its work
+  groups), BIDS, OpenNeuro and NEMAR; ends with a "pick a cell" grid that
+  also carries Cody's rows. Trimmed from `2026-dhmc-ieeg.html` (same
+  markdown-first convention and `academic-clinician` backbone diagram).
+- **Reusable highlights**:
+  - "Standards and archives are not (only) products to consume" — 3-column
+    Use / Integrate / Contribute thesis slide (NEW).
+  - "DICOM is made by work groups" — WG-16 / WG-32 / WG-04 / WG-18 + ways in
+    (public comment, report vendor gotchas) (NEW).
+  - "BIDS: a dataset standard, and an integration hub" — bridges in/out (NEW,
+    compacted from the US-RSE "What BIDS is made of").
+  - "Contribute to BIDS: no change is too small" — live label filters
+    (`opinions wanted`, `good first issue`, `BEP`), bids-examples, BEP028 (NEW).
+  - "OpenNeuro: more than an upload form" and "NEMAR: an archive built by
+    integrating another" (NEW, extend the DHMC archive slides).
+  - "Integration, not re-implementation" mermaid: DICOM/NWB → BIDS →
+    OpenNeuro → DataLad / NEMAR / derivatives → your study (NEW).
+  - "Many ways in — pick a cell" standards × Use/Integrate/Contribute grid (NEW).
+
 ### `2026-mcgill-mechababs/slides.html` — *mechababs: STAMPED execution of BIDS Apps at scale*
 - **Venue / date**: McGill neuroscience group, 2026-08-11 (20 min + 10 min discussion).
 - **Not a reveal.js deck**: marp source `2026-mcgill-mechababs/slides.md`, built to a self-contained `slides.html` via `datalad run` (marp-cli 4.5.0; `datalad rerun` regenerates it). Lives in its own subdirectory, no root `<TALK-ID>.html`. Slide IDs below do not apply.
