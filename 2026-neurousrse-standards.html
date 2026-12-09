@@ -177,14 +177,26 @@ right: NWB, BIDS, archives. Most neuro data is *born* on the left.
 
 <!-- .slide: data-transition="slide" -->
 
-[![](pics/borrowed/dicom-wg32-compression-rfc-20261008.png)<!-- .element: style="height:650px;" -->](https://www.dicomstandard.org/comment)
+### Example: we benchmarked the WG-32 proposal and commented
 
-### Ask: does lossy compression change <em>your</em> ephys analysis? Let's measure &mdash; and comment!
+[![](pics/borrowed/dicom-wg32-compression-rfc-20261008.png)<!-- .element: style="height:420px;" -->](https://www.dicomstandard.org/comment)
+
+<p style="font-size:0.6em;"><a href="https://doi.org/10.5281/zenodo.23968942"><b>Y. O. Halchenko</b> (2026). <em>Benchmarking ITU-T T.261 against established codecs on extracellular electrophysiology, with a public comment on DICOM Supplement 253.</em> Zenodo. doi:10.5281/zenodo.23968942</a></p>
+
+<ul style="font-size:0.65em;">
+<li>At matched compression, T.261 keeps the <em>mean spike waveform</em> better than WavPack Hybrid, yet adds <strong>6&times; more spurious units</strong> (+30 vs +5 on a baseline of 126)</li>
+<li>So a lossy setting cannot be qualified on waveform fidelity alone &rarr; eight concrete requests to WG-32</li>
+<li>Every number comes from a recorded <code>datalad run</code>, re-runnable: <a href="https://github.com/dandi/compression-comparisons-t261-study">dandi/compression-comparisons-t261-study</a></li>
+</ul>
+
+### Ask: extend it to <em>your</em> recordings and analyses &mdash; PRs welcome!
 
 Note:
-WG-32 draft for compressing neurophysiology waveforms. The people who
-can tell whether "visually lossless" is "analytically lossless" are
-the ones running the pipelines -- i.e. us.
+Followed up on the Supplement 253 public comment (sent 2026-11): reproduced
+Buccino et al. 2023 lossless results first, then added T.261.  Only one
+simulated Neuropixels recording with ground truth so far -- other probes,
+other modalities (EEG/iEEG), other downstream analyses are exactly the
+contributions that would make the next comment stronger.
 
 </textarea></section>
 </section>
@@ -204,10 +216,13 @@ the ones running the pipelines -- i.e. us.
 
 ### BIDS: a dataset standard, and an integration hub
 
-<div class="faces" data-people="russell-poldrack chris-markiewicz dora-hermes">
+<div class="faces" style="right:calc(var(--face-size) + 7px);" data-people="russell-poldrack chris-markiewicz">
   <a class="face" href="https://centerforopenneuroscience.org/whoweare" target="_blank" title="Russell A. Poldrack — Albert Ray Lang Professor of Psychology, Stanford University"><img data-src="pics/con-whoweare/russell-poldrack.jpg" alt="Russell A. Poldrack"/></a>
   <a class="face" href="https://centerforopenneuroscience.org/whoweare#chris_markiewicz_" target="_blank" title="Chris Markiewicz — Stanford University, Poldrack Lab"><img data-src="pics/con-whoweare/chris-markiewicz.jpg" alt="Chris Markiewicz"/></a>
-  <a class="face" href="https://centerforopenneuroscience.org/whoweare" target="_blank" title="Dora Hermes — Mayo Clinic, Rochester, MN"><img data-src="pics/con-whoweare/dora-hermes.jpg" alt="Dora Hermes"/></a>
+</div>
+<!-- not a data-people row (mk_faces leaves it alone): the rest of the BIDS community -->
+<div class="faces">
+  <a class="face" href="https://bids.neuroimaging.io/collaboration/contributors.html" target="_blank" title="BIDS contributors &mdash; hundreds of them"><svg viewBox="0 0 64 64" style="width:var(--face-size);height:var(--face-size);display:block;"><circle cx="32" cy="32" r="32" fill="#8b6f47"/><g fill="#fdf6e3"><circle cx="18" cy="24" r="6"/><path d="M8 44c0-7 4.5-12 10-12s10 5 10 12z"/><circle cx="46" cy="24" r="6"/><path d="M36 44c0-7 4.5-12 10-12s10 5 10 12z"/><circle cx="32" cy="20" r="7.5"/><path d="M19 50c0-9 5.8-15 13-15s13 6 13 15z"/></g></svg></a>
 </div>
 
 <table style="border:none;width:100%;">
@@ -272,7 +287,7 @@ Labels are live filters -- counts change, click through.
 <section>
 <section data-markdown data-separator="^\n----\n"><textarea data-template>
 
-### OpenNeuro &mdash; the BIDS archive
+### OpenNeuro &mdash; neuroimaging data
 
 <div class="faces" data-people="russell-poldrack chris-markiewicz">
   <a class="face" href="https://centerforopenneuroscience.org/whoweare" target="_blank" title="Russell A. Poldrack — Albert Ray Lang Professor of Psychology, Stanford University"><img data-src="pics/con-whoweare/russell-poldrack.jpg" alt="Russell A. Poldrack"/></a>
@@ -355,6 +370,37 @@ same point.
 
 ----
 
+### Your study dataset: compose it from the archives
+
+<img data-src="pics/repronim-containers-stamped_tuned/lower_preview.png" style="width:1300px;height:552px;margin:0;border:none;box-shadow:none;background:none;"/>
+
+<p style="font-size:0.6em;">Raw data from <a href="https://dandiarchive.org">DANDI</a> / <a href="https://openneuro.org">OpenNeuro</a>, BIDS, preprocessed, analyses, papers, containers &mdash; each a versioned (sub)dataset, linked rather than copied.<br/>
+<a href="https://stamped-principles.org/"><b>STAMPED</b></a> <em>Self-containment</em> + <em>Modularity</em>: everything a result needs is reachable <em>from within</em> its dataset.</p>
+
+<p style="font-size:0.45em;">From the <a href="https://github.com/ReproNim/containers-artwork">ReproNim/containers-artwork</a> STAMPED poster</p>
+
+Note:
+This is the "your study dataset" box from the previous diagram.  Note
+it literally starts from DANDI and OpenNeuro: you do not download into
+your project, you link the archive's dataset in, at a specific version.
+
+----
+
+### &hellip; with a consistent layout: a BIDS <em>study</em> dataset
+
+<div style="display:flex;align-items:center;justify-content:center;gap:30px;">
+<img data-src="pics/repronim-containers-stamped_tuned/bids-study_preview.png" style="height:800px;width:694px;margin:0;border:none;box-shadow:none;background:none;"/>
+<ul style="font-size:0.6em;text-align:left;width:520px;">
+<li>BIDS &ge;1.10.1 has a <a href="https://bids-specification.readthedocs.io/en/stable/common-principles.html#study-dataset"><code>"DatasetType": "study"</code></a></li>
+<li><code>sourcedata/</code> links raw BIDS, derivatives, other archives' datasets as subdatasets</li>
+<li><code>code/</code>, <code>containers/</code>, <code>logs/</code> live next to what they produced</li>
+<li>Seen one study &mdash; seen them all: e.g. <a href="https://github.com/OpenNeuroStudies/OpenNeuroStudies">OpenNeuroStudies</a>, <a href="https://github.com/brain-bbqs/study-template">BBQS study template</a></li>
+<li><b>Ask</b>: organize <em>your</em> study this way &mdash; and tell us where it does not fit</li>
+</ul>
+</div>
+
+----
+
 <!-- .slide: data-transition="slide" -->
 
 ### Standards provide the lingua; archives and tools compose
@@ -375,7 +421,7 @@ same point.
 <tr><th>DICOM</th>
 <td>keep it as <code>sourcedata/</code></td>
 <td><a href="https://github.com/nipy/heudiconv">HeuDiConv</a> / <a href="https://github.com/rordenlab/dcm2niix">dcm2niix</a> &rarr; BIDS</td>
-<td><a href="https://www.dicomstandard.org/comment">public comment</a>; <a href="https://www.dicomstandard.org/activity/wgs/wg-32">WG-32</a> lossy-compression analysis; report vendor gotchas</td></tr>
+<td><a href="https://www.dicomstandard.org/comment">public comment</a>; extend the <a href="https://github.com/dandi/compression-comparisons-t261-study">WG-32 compression benchmark</a>; report vendor gotchas</td></tr>
 <tr><th>NWB<br/><small>(Cody)</small></th>
 <td><a href="https://github.com/NeurodataWithoutBorders/nwb-guide">NWB GUIDE</a>, <a href="https://neuroconv.readthedocs.io/">NeuroConv</a></td>
 <td><a href="https://neurosift.app">Neurosift</a>, <a href="https://github.com/con/nwb2bids">nwb2bids</a></td>
