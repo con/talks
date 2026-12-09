@@ -189,6 +189,9 @@ right: NWB, BIDS, archives. Most neuro data is *born* on the left.
 
 <object class="dia" data="pics/academic-clinician_tuned/wg32.svg"></object>
 
+<p style="position:absolute;left:0;right:0;bottom:-40px;font-size:0.5em;margin:0;">Longer version of this story (for an iEEG group): <a href="https://talks.centerforopenneuroscience.org/2026-dhmc-ieeg.html#/"><em>Open Neuroscience Infrastructure for Intracranial EEG</em></a> (DHMC, October 2026)</p>
+
+
 ----
 
 <!-- .slide: data-transition="slide" -->
@@ -205,7 +208,8 @@ right: NWB, BIDS, archives. Most neuro data is *born* on the left.
 
 - **Comment** on drafts during [public comment](https://www.dicomstandard.org/comment)
 - **Report** research gotchas to the [manufacturers](https://docs.google.com/spreadsheets/d/1wcal4qi2z14bSKm7lTuqyzb3FdvmCDfXHl0iMhIFeaE/edit?gid=0#gid=0) &mdash; they mostly do not hear from us
-- **Integrate**: keep DICOMs as `sourcedata/`, convert reproducibly (next: HeuDiConv)
+- **Integrate**: keep DICOMs under `sourcedata/`, convert reproducibly
+([HeuDiConv](https://heudiconv.readthedocs.io/en/latest/))
 
 ----
 
@@ -270,9 +274,9 @@ contributions that would make the next comment stronger.
 <li><strong>Machine-readable <a href="https://github.com/bids-standard/bids-specification/tree/master/src/schema">schema</a></strong> &mdash; the <a href="https://github.com/bids-standard/bids-validator">validator</a>, the docs and tooling are generated from it</li>
 <li><strong>Bridges in</strong>:
   <a href="https://github.com/nipy/heudiconv">HeuDiConv</a> (DICOM &rarr; BIDS),
-  <a href="https://github.com/con/nwb2bids">nwb2bids</a> (NWB/DANDI &rarr; BIDS, as Cody showed),
-  <a href="https://bids-specification--2307.org.readthedocs.build/en/2307/modality-specific-files/microelectrode-electrophysiology.html">BEP032</a> (NWB <em>inside</em> BIDS)</li>
-<li><strong>Bridges out</strong>: <a href="https://bids-apps.neuroimaging.io/apps/">BIDS-Apps</a> (fMRIPrep, MRIQC, &hellip;), <a href="https://github.com/bids-standard/pybids">PyBIDS</a>, archives</li>
+  <a href="https://bids-specification--2307.org.readthedocs.build/en/2307/modality-specific-files/microelectrode-electrophysiology.html">BEP032</a> (more NWB <em>inside</em> BIDS),
+  <a href="https://github.com/con/nwb2bids">nwb2bids</a> (NWB/DANDI &rarr; BIDS, as Cody showed)</li>
+<li><strong>Bridges out/in</strong>: <a href="https://bids-apps.neuroimaging.io/apps/">BIDS-Apps</a> (fMRIPrep, MRIQC, &hellip;), <a href="https://github.com/bids-standard/pybids">PyBIDS</a>, archives</li>
 <li><strong>An amendment process</strong> &mdash; <a href="https://bids.neuroimaging.io/extensions/">BIDS Extension Proposals (BEPs)</a> and open PR review</li>
 </ul>
 </td>
@@ -317,7 +321,7 @@ Labels are live filters -- counts change, click through.
 
 <!-- Copied from 2026-repronim-YODA-BIDS-webinar.html #/4/7 -->
 
-### Provenance for BIDS
+### RSE Special: Provenance for BIDS
 
 **[BEP028](https://github.com/bids-standard/BEP028_BIDSprov)**: BIDS Extension Proposal for Provenance
 
