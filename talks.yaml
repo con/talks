@@ -151,7 +151,7 @@
   title: Guidelines for Reproducible Research (BBQS, 2026)
   path: 2026-bbqs-stamped.pdf
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-bbqs-stamped.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/8NTWKHer5Zo
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/8NTWKHer5Zo?tab=local
   venue: BBQS (BRAIN Behavior Quantification and Synchronization) virtual workshop
   authors:
   - Cody Baker
@@ -165,7 +165,7 @@
   title: 'ReproFlow & YODA: Structure your studies, observable and reproducible they become'
   path: 2026-repronim-YODA-BIDS-webinar.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2026-repronim-YODA-BIDS-webinar.html
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/1XbTbJ_P2x0
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/1XbTbJ_P2x0?tab=local
   venue: ReproNim webinar
   authors:
   - Yaroslav O. Halchenko
@@ -232,8 +232,8 @@
   kind: talk
   title: 'distribits 2025: panel discussion with Julia Katharina Pfarr'
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/StRX3R7vSqU
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/StRX3R7vSqU
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/StRX3R7vSqU?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/StRX3R7vSqU?tab=local
   venue: distribits 2025
   authors:
   - Yaroslav O. Halchenko
@@ -246,7 +246,7 @@
   title: 'Pragmatic YODA: overview of YODA principles and their wild life encounters'
   path: 2025-distribits-YODA.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2025-distribits-YODA.html
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/EuKVapscUQ4
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/EuKVapscUQ4?tab=local
   venue: distribits 2025
   authors:
   - Yaroslav O. Halchenko
@@ -269,7 +269,7 @@
   title: SciOps from ReproNim
   path: 2024-repronim-reproflow-webinar/index.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2024-repronim-reproflow-webinar/index.html
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/SZ96Q6pwJzQ
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/SZ96Q6pwJzQ?tab=local
   venue: ReproNim webinar
   authors:
   - Yaroslav O. Halchenko
@@ -280,8 +280,8 @@
   kind: talk
   title: 'DataLad-Registry: Bringing Benefits of Centrality to DataLad'
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/_McJ1BtLsiQ
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/_McJ1BtLsiQ
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/_McJ1BtLsiQ?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/_McJ1BtLsiQ?tab=local
   venue: distribits 2024
   authors:
   - Isaac To
@@ -293,8 +293,8 @@
   kind: talk
   title: 'distribits 2024: questions and panel discussion'
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/SiTZWbjUIJI
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/SiTZWbjUIJI
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/SiTZWbjUIJI?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/SiTZWbjUIJI?tab=local
   venue: distribits 2024
   authors:
   - Yaroslav O. Halchenko
@@ -322,7 +322,7 @@
   title: '"What''s in the DataLad sandwich" AKA DataLad "ecosystem"'
   path: 2024-distribits-datalad.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2024-distribits-datalad.html
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/Mkb7qpYaL7o
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/Mkb7qpYaL7o?tab=local
   venue: distribits 2024
   authors:
   - Yaroslav O. Halchenko
@@ -344,8 +344,8 @@
   kind: talk
   title: DANDI components and architecture
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/eVFvvrmi_Sw
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/eVFvvrmi_Sw
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/eVFvvrmi_Sw?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/eVFvvrmi_Sw?tab=local
   venue: null
   authors:
   - Yaroslav O. Halchenko
@@ -357,8 +357,8 @@
   title: BIDS Talk & Q&A for 2024 The Neuro – Irv and Helga Cooper Foundation International
     Prize
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/6QoFWqfIZDU
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/6QoFWqfIZDU
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/6QoFWqfIZDU?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/6QoFWqfIZDU?tab=local
   venue: Open Science in Action Symposium, The Neuro, Montreal
   authors:
   - Ariel Rokem
@@ -370,8 +370,8 @@
   kind: talk
   title: Research Data Management & Data tracking
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/cYQWk8eQLlI
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/cYQWk8eQLlI
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/cYQWk8eQLlI?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/cYQWk8eQLlI?tab=local
   venue: 'OHBM 2023 Educational Course: Open and Reproducible Neuroimaging, Montreal'
   authors:
   - Yaroslav O. Halchenko
@@ -382,8 +382,8 @@
   kind: talk
   title: 'ReproCLInic, 2023-07-14: uploading data to NDA'
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/wOXxV4u07DY
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/wOXxV4u07DY
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/wOXxV4u07DY?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/wOXxV4u07DY?tab=local
   venue: ReproCLInic
   authors:
   - Yaroslav O. Halchenko
@@ -394,8 +394,8 @@
   kind: talk
   title: 'ReproCLInic, 2023-07-07: several modalities in one BIDS dataset'
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/NRMPkUS9Hkc
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/NRMPkUS9Hkc
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/NRMPkUS9Hkc?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/NRMPkUS9Hkc?tab=local
   venue: ReproCLInic
   authors:
   - Yaroslav O. Halchenko
@@ -480,8 +480,8 @@
   title: A guide to DANDI, the BRAIN Initiative archive for publishing and sharing neurophysiology
     data
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/8OMLmUnc6Cs
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/8OMLmUnc6Cs
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/8OMLmUnc6Cs?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/8OMLmUnc6Cs?tab=local
   venue: NWB User Days 2021 (HCK11)
   authors:
   - Yaroslav O. Halchenko
@@ -494,7 +494,7 @@
   path: pdfdeck.html?talk=2021-yale-datalad-intro
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2021-yale-datalad-intro
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2021-yale-datalad-intro.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/pVrjRRrmKbY
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/pVrjRRrmKbY?tab=local
   venue: Yale-ReproNim Training Activities (YRTA)
   authors:
   - Adina Wagner
@@ -507,8 +507,8 @@
   kind: talk
   title: 'ABCD-ReproNim course, week 10: instructor Q&A'
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/4pEOGYcbx64
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/4pEOGYcbx64
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/4pEOGYcbx64?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/4pEOGYcbx64?tab=local
   venue: ABCD-ReproNim course, week 10
   authors:
   - Yaroslav O. Halchenko
@@ -521,7 +521,7 @@
   path: pdfdeck.html?talk=2021-abcd-repronim-reproman
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2021-abcd-repronim-reproman
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2021-abcd-repronim-reproman.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/grIVFbYH7YE
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/grIVFbYH7YE?tab=local
   venue: ABCD-ReproNim course, week 10
   authors:
   - Yaroslav O. Halchenko
@@ -533,7 +533,7 @@
   title: Reproducible Execution of Data Collection/Processing
   path: 2020-repronim-reprocomp-webinar/index.html
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/2020-repronim-reprocomp-webinar/index.html
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/dwBtrpI2iS0
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/dwBtrpI2iS0?tab=local
   venue: ReproNim webinar
   authors:
   - Yaroslav O. Halchenko
@@ -547,7 +547,7 @@
   path: pdfdeck.html?talk=2020-repronim-containers-webinar
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2020-repronim-containers-webinar
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2020-repronim-containers-webinar.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/ix3lC6HGo-Q
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/ix3lC6HGo-Q?tab=local
   slides: https://docs.google.com/presentation/d/1NvjpsrbDHz_9WivvYICTh2U8Xak8TFk5nyWLiCdrHAU
   venue: ReproNim webinar
   authors:
@@ -561,7 +561,7 @@
   path: pdfdeck.html?talk=2019-repronim-reproin-webinar
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2019-repronim-reproin-webinar
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2019-repronim-reproin-webinar.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/j2SKX37-w4c
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/j2SKX37-w4c?tab=local
   slides: https://docs.google.com/presentation/d/14UNWQVY49c9Xc-7sj1FkoILXnt-wYjW404oqT-FtCW8
   venue: ReproNim webinar
   authors:
@@ -599,7 +599,7 @@
   path: pdfdeck.html?talk=2019-mind-con-tools
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2019-mind-con-tools
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2019-mind-con-tools.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/Ao9ZIce7yn4
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/Ao9ZIce7yn4?tab=local
   venue: MIND 2019
   authors:
   - Yaroslav O. Halchenko
@@ -612,7 +612,7 @@
   path: pdfdeck.html?talk=2018-mind-con-tools
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2018-mind-con-tools
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2018-mind-con-tools.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/RBaJn2Xtqzg
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/RBaJn2Xtqzg?tab=local
   venue: MIND 2018
   authors:
   - Yaroslav O. Halchenko
@@ -623,8 +623,8 @@
   kind: talk
   title: Computational basis
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/2Qm4krjaSfM
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/2Qm4krjaSfM
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/2Qm4krjaSfM?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/2Qm4krjaSfM?tab=local
   venue: 'OHBM 2018 Educational Course: Hands on reproducible brain imaging, Singapore'
   authors:
   - Yaroslav O. Halchenko
@@ -651,8 +651,8 @@
   kind: talk
   title: DataLad
   path: ''
-  url: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/59CE6iOr45k
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/59CE6iOr45k
+  url: https://tube.centerforopenneuroscience.org/web/index.html#/video/59CE6iOr45k?tab=local
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/59CE6iOr45k?tab=local
   venue: NIF NeuroTools Webinar
   authors:
   - Yaroslav O. Halchenko
@@ -705,7 +705,7 @@
   path: pdfdeck.html?talk=2017-online-intensive-datalad
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2017-online-intensive-datalad
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2017-online-intensive-datalad.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/5R-lFlFBciE
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/5R-lFlFBciE?tab=local
   venue: Online intensive, from Dartmouth
   authors:
   - Yaroslav O. Halchenko
@@ -798,7 +798,7 @@
   path: pdfdeck.html?talk=2015-hackathon-neurodebian
   url: https://datasets.datalad.org/centerforopenneuroscience/talks/pdfdeck.html?talk=2015-hackathon-neurodebian
   pdf: https://datasets.datalad.org/centerforopenneuroscience/talks/2015-hackathon-neurodebian.pdf
-  video: https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/Qxtco8tupdo
+  video: https://tube.centerforopenneuroscience.org/web/index.html#/video/Qxtco8tupdo?tab=local
   venue: Hackathon
   authors:
   - Yaroslav O. Halchenko

@@ -13,9 +13,8 @@ right after the "Live slides" URL on the deck's title slide.  The link is
     tools/mk_contube_links.py            # report what has / lacks the link
     tools/mk_contube_links.py --apply    # add the missing links
 
-The link goes to the tube.centerforopenneuroscience.org alias (local copy
-tab).  Idempotent: a deck whose link already matches is left alone; one
-pointing elsewhere (e.g. the old datasets.datalad.org URL) is updated.  Only
+Idempotent: a deck whose link already matches the record is left alone;
+one pointing elsewhere is updated to the record's URL.  Only
 decks at the repository root are edited; others (submodules, PDFs) are
 listed for manual attention; video-only talks are skipped.
 """
@@ -37,20 +36,7 @@ SNIPPET = (
     'Video</a>'
 )
 
-# The records keep the datasets.datalad.org location; link the short alias.
-OLD_BASE = "https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/"
-TUBE_BASE = "https://tube.centerforopenneuroscience.org/web/index.html#/video/"
 EXISTING = re.compile(r'(<a class="contube" href=")([^"]*)(")')
-
-
-def tube_url(url):
-    """CONTube URL on tube.centerforopenneuroscience.org, local copy tab."""
-    if url.startswith(OLD_BASE):
-        url = TUBE_BASE + url[len(OLD_BASE):]
-    if url.startswith(TUBE_BASE) and "?" not in url:
-        url += "?tab=local"
-    return url
-
 
 # The first "Live slides", then the first <a>http...</a> after it (the
 # "Sources" link in between does not show a URL as its text).
@@ -73,7 +59,7 @@ def main():
         if not (path.endswith(".html") and "/" not in path and deck.exists()):
             print(f"manual   {path}: {t['video']}")
             continue
-        url = tube_url(t["video"])
+        url = t["video"]
         text = deck.read_text()
         m = EXISTING.search(text)
         if m and m.group(2) == url:
