@@ -12,6 +12,8 @@ it on its title slide.
 2. Report: `python3 tools/mk_contube_links.py` — one line per talk with a video:
    - `has` — title slide already links it;
    - `missing` — a root deck that lacks the link;
+   - `stale` — the link is there but not the tube.centerforopenneuroscience.org
+     URL the tool derives from the record;
    - `manual` — not a root deck (PDF via `pdfdeck.html`, a submodule webinar
      like `*/index.html`); list these for the user, do not edit submodules;
    - `no-anchor` — the deck has no "Live slides" URL; place the snippet from the

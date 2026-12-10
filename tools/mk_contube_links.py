@@ -13,7 +13,9 @@ right after the "Live slides" URL on the deck's title slide.  The link is
     tools/mk_contube_links.py            # report what has / lacks the link
     tools/mk_contube_links.py --apply    # add the missing links
 
-Idempotent: a deck already carrying ``class="contube"`` is left alone.  Only
+The link goes to the tube.centerforopenneuroscience.org alias (local copy
+tab).  Idempotent: a deck whose link already matches is left alone; one
+pointing elsewhere (e.g. the old datasets.datalad.org URL) is updated.  Only
 decks at the repository root are edited; others (submodules, PDFs) are
 listed for manual attention; video-only talks are skipped.
 """
@@ -34,6 +36,21 @@ SNIPPET = (
     '<rect width="28" height="20" rx="5" fill="#c4302b"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>'
     'Video</a>'
 )
+
+# The records keep the datasets.datalad.org location; link the short alias.
+OLD_BASE = "https://datasets.datalad.org/centerforopenneuroscience/contube/web/#/video/"
+TUBE_BASE = "https://tube.centerforopenneuroscience.org/web/index.html#/video/"
+EXISTING = re.compile(r'(<a class="contube" href=")([^"]*)(")')
+
+
+def tube_url(url):
+    """CONTube URL on tube.centerforopenneuroscience.org, local copy tab."""
+    if url.startswith(OLD_BASE):
+        url = TUBE_BASE + url[len(OLD_BASE):]
+    if url.startswith(TUBE_BASE) and "?" not in url:
+        url += "?tab=local"
+    return url
+
 
 # The first "Live slides", then the first <a>http...</a> after it (the
 # "Sources" link in between does not show a URL as its text).
@@ -56,21 +73,28 @@ def main():
         if not (path.endswith(".html") and "/" not in path and deck.exists()):
             print(f"manual   {path}: {t['video']}")
             continue
+        url = tube_url(t["video"])
         text = deck.read_text()
-        if 'class="contube"' in text:
+        m = EXISTING.search(text)
+        if m and m.group(2) == url:
             print(f"has      {path}")
             continue
-        new, n = ANCHOR.subn(lambda m: m.group(1) + SNIPPET.format(url=t["video"]),
-                             text, count=1)
-        if not n:
-            print(f"no-anchor {path}: no 'Live slides' URL on the title slide")
-            continue
+        if m:
+            new, state = EXISTING.sub(lambda m: m.group(1) + url + m.group(3),
+                                      text, count=1), "stale"
+        else:
+            new, n = ANCHOR.subn(lambda m: m.group(1) + SNIPPET.format(url=url),
+                                 text, count=1)
+            if not n:
+                print(f"no-anchor {path}: no 'Live slides' URL on the title slide")
+                continue
+            state = "missing"
         todo += 1
         if args.apply:
             deck.write_text(new)
-            print(f"added    {path}")
+            print(f"fixed    {path} ({state})")
         else:
-            print(f"missing  {path}")
+            print(f"{state:8} {path}")
     return 1 if todo and not args.apply else 0
 
 
