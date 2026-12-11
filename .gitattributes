@@ -11,3 +11,6 @@
 # Preserve the original Git-stored logo in PR history; the relocated asset
 # under 2026-usrse/orinoco-lite/assets/ follows the normal SVG annex rule.
 pics/con-logo-outlined.svg annex.largefiles=nothing
+
+# TMP (drop before merge): keep this abstract's figures in git so GitHub renders them on the PR.
+2027-ohbm-mechababs/figures/** annex.largefiles=nothing
