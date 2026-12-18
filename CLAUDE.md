@@ -251,6 +251,23 @@ the linter quiet; the markers exist precisely so that "we don't know" can be
 stated honestly. Note also that `reuse lint` skips symlinks, so annexed
 assets are not machine-checked — see the caveat in `README.md`.
 
+## Syncing annexed content
+
+`.gitattributes` decides what `datalad save` puts in the annex; don't restate or override it per file.
+GitHub holds only the git history and the `git-annex` branch, not file content.
+Content lives on two annex remotes: `hub-con` (https://hub.centerforopenneuroscience.org/con/talks) and `con-site` (datasets.datalad.org, see `README.md` for adding it).
+
+When a PR adds or changes annexed files:
+
+1. Save, so the files land in the annex as `.gitattributes` says.
+2. Copy the content to the hub: `git annex copy --to hub-con <paths>`.
+   Copy content only; don't push working branches to `hub-con`, the PR goes through GitHub.
+3. Push the `git-annex` branch to GitHub, so a GitHub-only clone knows where the content is: `git push origin git-annex`.
+   Never force-push it.
+   If the push is rejected, `git fetch origin` and `git annex merge`, then push again.
+
+The `annex-check` workflow (`.github/workflows/annex-check.yml`) verifies on each PR that the content is gettable from one of its remotes, and says how to name another one.
+
 ## Don't do these
 
 - Don't switch the reveal.js theme. **`beige`** is the visual identity.
